@@ -30,7 +30,7 @@
     --radius: 1rem;
     --radius-pill: 999px;
     --page-width: 30rem;
-    --nav-height: 4rem;
+    --nav-height: 4.5rem;
     --touch-target: 2.75rem;    /* 44px minimum tap area */
 }
 
@@ -535,11 +535,17 @@ button {
 }
 
 .nav-button {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
     flex: 1;
     max-width: 6.5rem;
     border: none;
     border-radius: var(--radius);
     background: none;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--color-muted);
     cursor: pointer;
@@ -548,4 +554,14 @@ button {
 .nav-button.is-active {
     background-color: var(--color-surface);
     color: var(--color-dark);
+}
+
+.nav-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
