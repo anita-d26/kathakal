@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kathakal: Learn Malayalam Through Stories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="app">
+
+        <!-- Home -->
+        <section id="home" class="view" aria-labelledby="home-title">
+            <header class="home-header">
+                <div>
+                    <h1 id="home-title" class="greeting" lang="ml">നമസ്കാരം!</h1>
+                    <p class="muted">Namaskaaram! Ready to practice?</p>
+                </div>
+                <p class="streak">0 day streak</p>
+            </header>
+
+            <article class="card challenge-card">
+                <p class="eyebrow">Today's challenge</p>
+                <h2>Review 5 words</h2>
+                <p>About 2 minutes · keeps your streak going</p>
+                <button class="button button-highlight">Start challenge</button>
+            </article>
+
+            <article class="card">
+                <p class="eyebrow">Continue · Mission 1</p>
+                <h2>Namaskaaram!</h2>
+                <p class="muted">Greetings</p>
+                <button class="button button-primary">Continue mission</button>
+            </article>
+
+            <article class="card word-card">
+                <p class="eyebrow">Word of the day</p>
+                <p class="big-word" lang="ml">ചായ</p>
+                <p class="muted">chaaya · tea</p>
+            </article>
+        </section>
+
+        <!-- Mission Map -->
+        <section id="mission-map" class="view" aria-labelledby="map-title" hidden>
+            <p class="eyebrow">Level 1 · Everyday Kerala</p>
+            <h1 id="map-title">Your journey</h1>
+            <ol class="mission-path">
+                <li class="mission-item state-current">
+                    <span class="mission-node" aria-hidden="true">1</span>
+                    <div>
+                        <h2>Namaskaaram!</h2>
+                        <p class="muted">Greetings · Up next</p>
+                    </div>
+                </li>
+                <li class="mission-item state-locked">
+                    <span class="mission-node" aria-hidden="true">2</span>
+                    <div>
+                        <h2>Meeting the family</h2>
+                        <p class="muted">Relatives and home · Locked</p>
+                    </div>
+                </li>
+                <li class="mission-item state-locked">
+                    <span class="mission-node" aria-hidden="true">3</span>
+                    <div>
+                        <h2>Chai at the Thattukada</h2>
+                        <p class="muted">Ordering at a tea stall · Locked</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Mission (gameplay) -->
+        <section id="mission" class="view" aria-labelledby="mission-title" hidden>
+            <p class="eyebrow">Mission 1 · Namaskaaram!</p>
+            <h1 id="mission-title" class="visually-hidden">Mission</h1>
+
+            <div class="speech-bubble">
+                <p class="muted small">Neighbor auntie</p>
+                <p class="big-line" lang="ml">സുഖമാണോ?</p>
+                <p class="translit">sukhamaano?</p>
+                <p class="muted">Are you doing well?</p>
+            </div>
+
+            <h2 class="small-heading">Choose your reply</h2>
+            <ul class="choices">
+                <li><button class="choice"><span lang="ml">നന്ദി</span> <span class="muted small">nandi · Thank you</span></button></li>
+                <li><button class="choice"><span lang="ml">സുഖമാണ്</span> <span class="muted small">sukhamaanu · I'm doing well</span></button></li>
+                <li><button class="choice"><span lang="ml">വെള്ളം</span> <span class="muted small">vellam · Water</span></button></li>
+            </ul>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+            <button class="button button-primary">Check answer</button>
+        </section>
+
+        <!-- Practice -->
+        <section id="practice" class="view" aria-labelledby="practice-title" hidden>
+            <p class="eyebrow">Practice</p>
+            <h1 id="practice-title">Flashcards</h1>
+            <button class="flashcard">
+                <span class="big-word" lang="ml">നമസ്കാരം</span>
+                <span class="muted small">Tap to flip</span>
+            </button>
+        </section>
+
+        <!-- Progress -->
+        <section id="progress" class="view" aria-labelledby="progress-title" hidden>
+            <p class="eyebrow">Your progress</p>
+            <h1 id="progress-title">Progress</h1>
+            <div class="stat-grid">
+                <div class="stat"><p class="stat-number">0</p><p class="muted small">Missions done</p></div>
+                <div class="stat"><p class="stat-number">0</p><p class="muted small">Words learned</p></div>
+                <div class="stat"><p class="stat-number">0</p><p class="muted small">Day streak</p></div>
+                <div class="stat"><p class="stat-number">0</p><p class="muted small">Words mastered</p></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom navigation -->
+    <nav class="bottom-nav" aria-label="Main">
+        <button class="nav-button is-active" data-target="home">Home</button>
+        <button class="nav-button" data-target="mission-map">Missions</button>
+        <button class="nav-button" data-target="practice">Practice</button>
+        <button class="nav-button" data-target="progress">Progress</button>
+    </nav>
+</body>
+</html>

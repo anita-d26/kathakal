@@ -1,0 +1,369 @@
+/* styles.css */
+
+/* ================== Design Variables ==================== */
+:root {
+    /* Color Variables (from the Kerala mood board) */
+    --color-primary: #4F5A28;        /* banana-leaf olive: buttons, active nav */
+    --color-primary-tint: #EEF0E2;   /* selected states */
+    --color-accent: #A8323E;         /* kumkum red: labels, streak */
+    --color-highlight: #F2C94C;      /* turmeric: challenge button */
+    --color-highlight-tint: #FCF1CF; /* word of the day */
+    --color-background: #FBF6EA;     /* cream page */
+    --color-surface: #FFFFFF;        /* cards */
+    --color-ink: #2B2118;            /* body text */
+    --color-muted: #6B5E50;          /* secondary text */
+    --color-line: #E8DDC8;           /* borders */
+
+    /* Typography Variables */
+    --font-display: 'Baloo Chettan 2', sans-serif;   /* headings and Malayalam */
+    --font-body: 'Nunito', Arial, sans-serif;         /* everything else */
+    --font-size-small: 0.85rem;
+
+    /* Spacing Variables */
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+
+    /* Shape and Sizing Variables */
+    --radius: 1.25rem;
+    --radius-pill: 999px;
+    --page-width: 30rem;
+    --nav-height: 4.5rem;
+    --touch-target: 2.75rem;  /* 44px minimum tap area */
+}
+
+
+/* ================== Base Styles ==================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-background);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1,
+h2 {
+    font-family: var(--font-display);
+    line-height: 1.3;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+/* Malayalam letters are tall, so give them extra line height */
+[lang="ml"] {
+    font-family: var(--font-display);
+    line-height: 1.5;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+
+/* ================== Text Helpers ==================== */
+.muted {
+    color: var(--color-muted);
+}
+
+.small {
+    font-size: var(--font-size-small);
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.big-word {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.small-heading {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+
+/* ================== Page Layout ==================== */
+.app {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-2) calc(var(--nav-height) + var(--space-3));
+}
+
+/* Each page stacks its content in one column */
+.view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+
+/* ================== Components ==================== */
+
+/* Cards */
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.challenge-card {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: none;
+}
+
+.challenge-card .eyebrow {
+    color: var(--color-highlight);
+}
+
+.word-card {
+    background-color: var(--color-highlight-tint);
+    border: none;
+}
+
+/* Buttons */
+.button {
+    align-self: flex-start;
+    min-height: var(--touch-target);
+    padding: 0.6rem 1.3rem;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.button-primary {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.button-highlight {
+    background-color: var(--color-highlight);
+    color: var(--color-ink);
+}
+
+
+/* ================== Home ==================== */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.greeting {
+    font-size: 2.1rem;
+    color: var(--color-primary);
+}
+
+.streak {
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-highlight-tint);
+    color: var(--color-accent);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* ================== Mission Map ==================== */
+.mission-path {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.mission-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Shift every other mission right for a zigzag path */
+.mission-item:nth-child(even) {
+    padding-left: var(--space-4);
+}
+
+.mission-node {
+    display: grid;
+    place-items: center;
+    flex: 0 0 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+
+.state-current .mission-node {
+    background-color: var(--color-highlight);
+}
+
+.state-done .mission-node {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.state-locked .mission-node {
+    background-color: var(--color-line);
+    color: var(--color-muted);
+}
+
+
+/* ================== Mission ==================== */
+.speech-bubble {
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.big-line {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.translit {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.choice {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: var(--touch-target);
+    padding: 0.75rem var(--space-2);
+    text-align: left;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-line);
+    border-radius: 1rem;
+    cursor: pointer;
+}
+
+.choice.is-selected {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-tint);
+}
+
+.feedback {
+    min-height: 1.5rem;
+    font-weight: 700;
+}
+
+
+/* ================== Practice ==================== */
+.flashcard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: 15rem;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+
+/* ================== Progress ==================== */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-1);
+}
+
+.stat {
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+
+/* ================== Bottom Navigation ==================== */
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-1);
+    height: var(--nav-height);
+    padding: var(--space-1);
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-line);
+}
+
+.nav-button {
+    flex: 1;
+    max-width: 6.5rem;
+    border: none;
+    border-radius: 1rem;
+    background: none;
+    font-weight: 700;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.nav-button.is-active {
+    background-color: var(--color-primary-tint);
+    color: var(--color-primary);
+}
