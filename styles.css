@@ -3,16 +3,17 @@
 /* ================== Design Variables ==================== */
 :root {
     /* Color Variables (from the Kerala mood board) */
-    --color-primary: #4F5A28;        /* banana-leaf olive: buttons, active nav */
-    --color-primary-tint: #EEF0E2;   /* selected states */
-    --color-accent: #A8323E;         /* kumkum red: labels, streak */
-    --color-highlight: #F2C94C;      /* turmeric: challenge button */
-    --color-highlight-tint: #FCF1CF; /* word of the day */
-    --color-background: #FBF6EA;     /* cream page */
-    --color-surface: #FFFFFF;        /* cards */
-    --color-ink: #2B2118;            /* body text */
-    --color-muted: #6B5E50;          /* secondary text */
-    --color-line: #E8DDC8;           /* borders */
+    --color-dark: #4F5A28;          /* olive: dark cards, buttons (dark gray in wireframes) */
+    --color-dark-tint: #EEF0E2;     /* selected choice */
+    --color-accent: #A8323E;        /* kumkum red: streak */
+    --color-highlight: #F2C94C;     /* turmeric: current mission */
+    --color-gray: #E8E3D6;          /* placeholders, gray cards */
+    --color-background: #FBF6EA;    /* cream page */
+    --color-surface: #FFFFFF;       /* cards */
+    --color-ink: #2B2118;           /* body text */
+    --color-muted: #6B5E50;         /* secondary text */
+    --color-line: #D9CFBC;          /* borders */
+    --color-on-dark: #FFFFFF;       /* text on dark fills */
 
     /* Typography Variables */
     --font-display: 'Baloo Chettan 2', sans-serif;   /* headings and Malayalam */
@@ -26,11 +27,11 @@
     --space-4: 2rem;
 
     /* Shape and Sizing Variables */
-    --radius: 1.25rem;
+    --radius: 1rem;
     --radius-pill: 999px;
     --page-width: 30rem;
-    --nav-height: 4.5rem;
-    --touch-target: 2.75rem;  /* 44px minimum tap area */
+    --nav-height: 4rem;
+    --touch-target: 2.75rem;    /* 44px minimum tap area */
 }
 
 
@@ -51,12 +52,6 @@ h1,
 h2,
 p {
     margin: 0;
-}
-
-h1,
-h2 {
-    font-family: var(--font-display);
-    line-height: 1.3;
 }
 
 ul,
@@ -82,7 +77,6 @@ button {
     outline-offset: 2px;
 }
 
-/* Hidden visually but still read by screen readers */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -101,23 +95,41 @@ button {
     font-size: var(--font-size-small);
 }
 
-.eyebrow {
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
+.center {
+    text-align: center;
 }
 
-.big-word {
-    font-size: 2.4rem;
+.page-title,
+.greeting {
+    font-family: var(--font-body);
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.card-title,
+.small-heading {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.card-subtitle {
     font-weight: 700;
 }
 
-.small-heading {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 800;
+.big-word {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.big-line {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.translit {
+    font-weight: 700;
+    color: var(--color-dark);
 }
 
 
@@ -125,7 +137,7 @@ button {
 .app {
     max-width: var(--page-width);
     margin: 0 auto;
-    padding: var(--space-4) var(--space-2) calc(var(--nav-height) + var(--space-3));
+    padding: var(--space-3) var(--space-2) calc(var(--nav-height) + var(--space-3));
 }
 
 /* Each page stacks its content in one column */
@@ -135,139 +147,247 @@ button {
     gap: var(--space-2);
 }
 
+/* Keep hidden views hidden (display: flex above would override it) */
+.view[hidden] {
+    display: none;
+}
 
-/* ================== Components ==================== */
+/* Greeting on the left, avatar on the right */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+
+/* ================== Shared Components ==================== */
+
+/* Avatar circles */
+.avatar {
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: var(--color-gray);
+}
+
+.avatar-large {
+    flex-basis: 3rem;
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Streak pill */
+.streak {
+    display: inline-block;
+    margin-top: var(--space-1);
+    padding: 0.15rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-gray);
+    color: var(--color-accent);
+    font-size: var(--font-size-small);
+    font-weight: 800;
+}
 
 /* Cards */
 .card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 0.35rem;
     padding: var(--space-2);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
     border-radius: var(--radius);
 }
 
-.challenge-card {
-    background-color: var(--color-primary);
-    color: var(--color-surface);
-    border: none;
+.card-gray {
+    background-color: var(--color-gray);
 }
 
-.challenge-card .eyebrow {
-    color: var(--color-highlight);
+.card-outline {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+}
+
+.card-dark {
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
 }
 
 .word-card {
-    background-color: var(--color-highlight-tint);
-    border: none;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
 }
 
 /* Buttons */
 .button {
-    align-self: flex-start;
     min-height: var(--touch-target);
-    padding: 0.6rem 1.3rem;
-    border: none;
+    padding: 0.5rem 1.2rem;
+    border: 2px solid transparent;
     border-radius: var(--radius-pill);
     font-weight: 800;
     cursor: pointer;
 }
 
-.button-primary {
-    background-color: var(--color-primary);
-    color: var(--color-surface);
+.button-dark {
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
 }
 
-.button-highlight {
-    background-color: var(--color-highlight);
-    color: var(--color-ink);
+.button-outline {
+    background-color: var(--color-surface);
+    border-color: var(--color-ink);
 }
 
-
-/* ================== Home ==================== */
-.home-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-1);
+.button-right {
+    align-self: flex-end;
 }
 
-.greeting {
-    font-size: 2.1rem;
-    color: var(--color-primary);
+.button-center {
+    align-self: center;
 }
 
-.streak {
-    padding: 0.4rem 0.9rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-highlight-tint);
-    color: var(--color-accent);
-    font-weight: 800;
-    white-space: nowrap;
+.grow {
+    flex: 1;
+}
+
+.icon-button {
+    display: grid;
+    place-items: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    cursor: pointer;
+}
+
+.icon-button.plain {
+    background: none;
+    font-size: 1.3rem;
+}
+
+.icon-button.light {
+    color: var(--color-on-dark);
+}
+
+/* Gray placeholder boxes (images, charts) */
+.image-placeholder,
+.chart-placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 9rem;
+    border-radius: var(--radius);
+    background-color: var(--color-gray);
+    color: var(--color-muted);
+    font-weight: 700;
 }
 
 
 /* ================== Mission Map ==================== */
 .mission-path {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-4);
+    padding: var(--space-2) 0;
+}
+
+/* Dashed path running behind the nodes */
+.mission-path::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 3px dashed var(--color-line);
 }
 
 .mission-item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    width: 55%;
 }
 
-/* Shift every other mission right for a zigzag path */
+/* Zigzag: every other mission sits on the right */
 .mission-item:nth-child(even) {
-    padding-left: var(--space-4);
+    align-self: flex-end;
+    flex-direction: row-reverse;
+    text-align: right;
 }
 
 .mission-node {
     display: grid;
     place-items: center;
-    flex: 0 0 4rem;
-    height: 4rem;
+    flex: 0 0 3.25rem;
+    height: 3.25rem;
     border-radius: 50%;
     font-weight: 800;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
+}
+
+.state-done .mission-node {
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
 }
 
 .state-current .mission-node {
     background-color: var(--color-highlight);
-}
-
-.state-done .mission-node {
-    background-color: var(--color-primary);
-    color: var(--color-surface);
+    box-shadow: 0 0 0 4px var(--color-background), 0 0 0 6px var(--color-highlight);
 }
 
 .state-locked .mission-node {
-    background-color: var(--color-line);
+    background-color: var(--color-gray);
+}
+
+.mission-number {
+    font-size: 0.75rem;
     color: var(--color-muted);
+}
+
+.mission-name {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 800;
 }
 
 
 /* ================== Mission ==================== */
+.mission-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.progress-track {
+    flex: 1;
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-gray);
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: var(--color-dark);
+    transition: width 0.3s;
+}
+
+.speech {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+}
+
 .speech-bubble {
-    padding: var(--space-2);
+    flex: 1;
+    padding: 0.75rem var(--space-2);
     background-color: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
-}
-
-.big-line {
-    font-size: 1.6rem;
-    font-weight: 700;
-}
-
-.translit {
-    font-weight: 700;
-    color: var(--color-primary);
 }
 
 .choices {
@@ -278,20 +398,42 @@ button {
 
 .choice {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
     width: 100%;
     min-height: var(--touch-target);
-    padding: 0.75rem var(--space-2);
+    padding: 0.6rem var(--space-2);
     text-align: left;
     background-color: var(--color-surface);
     border: 2px solid var(--color-line);
-    border-radius: 1rem;
+    border-radius: var(--radius);
     cursor: pointer;
 }
 
+.choice-letter {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: var(--color-gray);
+    font-size: var(--font-size-small);
+    font-weight: 800;
+}
+
+.choice-text {
+    display: flex;
+    flex-direction: column;
+}
+
 .choice.is-selected {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary-tint);
+    border-color: var(--color-dark);
+    background-color: var(--color-dark-tint);
+}
+
+.choice.is-selected .choice-letter {
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
 }
 
 .feedback {
@@ -299,19 +441,47 @@ button {
     font-weight: 700;
 }
 
+.mission-actions {
+    display: flex;
+    gap: var(--space-1);
+}
+
 
 /* ================== Practice ==================== */
+.bar-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1) 0;
+    padding: var(--space-1) var(--space-2);
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
+}
+
+.bar-title {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
 .flashcard {
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
     gap: var(--space-1);
-    min-height: 15rem;
+    min-height: 12rem;
+    margin-top: var(--space-4);
+    padding: var(--space-3);
+    text-align: left;
     background-color: var(--color-surface);
-    border: 2px solid var(--color-line);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius);
     cursor: pointer;
+}
+
+.flashcard-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-1);
 }
 
 
@@ -323,17 +493,30 @@ button {
 }
 
 .stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding: var(--space-2);
     background-color: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
 }
 
+.stat-dark {
+    background-color: var(--color-dark);
+    color: var(--color-on-dark);
+    border: none;
+}
+
+.stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .stat-number {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--color-primary);
+    font-size: 1.8rem;
+    font-weight: 800;
 }
 
 
@@ -348,15 +531,14 @@ button {
     gap: var(--space-1);
     height: var(--nav-height);
     padding: var(--space-1);
-    background-color: var(--color-surface);
-    border-top: 1px solid var(--color-line);
+    background-color: var(--color-gray);
 }
 
 .nav-button {
     flex: 1;
     max-width: 6.5rem;
     border: none;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     background: none;
     font-weight: 700;
     color: var(--color-muted);
@@ -364,6 +546,6 @@ button {
 }
 
 .nav-button.is-active {
-    background-color: var(--color-primary-tint);
-    color: var(--color-primary);
+    background-color: var(--color-surface);
+    color: var(--color-dark);
 }

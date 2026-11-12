@@ -1,0 +1,35 @@
+{
+    "missions": [
+        {
+            "id": 1,
+            "title": "Namaskaaram!",
+            "speaker": "Neighbor auntie",
+            "lines": [
+                {
+                    "prompt": { "ml": "നമസ്കാരം!", "tr": "namaskaaram!", "en": "Hello!" },
+                    "choices": [
+                        { "ml": "നമസ്കാരം!", "tr": "namaskaaram!", "en": "Hello!", "correct": true },
+                        { "ml": "വെള്ളം", "tr": "vellam", "en": "Water", "correct": false },
+                        { "ml": "ചായ", "tr": "chaaya", "en": "Tea", "correct": false }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "സുഖമാണോ?", "tr": "sukhamaano?", "en": "Are you doing well?" },
+                    "choices": [
+                        { "ml": "നന്ദി", "tr": "nandi", "en": "Thank you", "correct": false },
+                        { "ml": "സുഖമാണ്", "tr": "sukhamaanu", "en": "I'm doing well", "correct": true },
+                        { "ml": "വെള്ളം", "tr": "vellam", "en": "Water", "correct": false }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "പേര് എന്താ?", "tr": "peru enthaa?", "en": "What's your name?" },
+                    "choices": [
+                        { "ml": "ചായ വേണം", "tr": "chaaya venam", "en": "I want tea", "correct": false },
+                        { "ml": "നന്ദി", "tr": "nandi", "en": "Thank you", "correct": false },
+                        { "ml": "എന്റെ പേര് മീര", "tr": "ente peru Meera", "en": "My name is Meera", "correct": true }
+                    ]
+                }
+            ]
+        }
+    ]
+}
