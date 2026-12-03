@@ -6,39 +6,66 @@
     <title>Kathakal: Learn Malayalam Through Stories</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700;800&family=Chilanka&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+    <!-- Kili the parrot mascot: drawn once here, reused anywhere with <use href="#kili"> -->
+    <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+        <symbol id="kili" viewBox="0 0 64 64">
+            <path d="M22 52 L13 62 L28 57 Z" fill="#1F7A35" stroke="#1B1B1B" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M27 17 q1 -9 9 -11 q-3 6 0 10" fill="#3BAF4F" stroke="#1B1B1B" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="32" cy="36" rx="18" ry="20" fill="#3BAF4F" stroke="#1B1B1B" stroke-width="2.5"/>
+            <ellipse cx="34" cy="43" rx="10" ry="10" fill="#BDEBC5"/>
+            <path d="M17 34 q-5 11 6 18 q5 -9 -6 -18 z" fill="#1F7A35" stroke="#1B1B1B" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="38" cy="27" r="6.5" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="2.5"/>
+            <circle cx="39.5" cy="27.5" r="2.8" fill="#1B1B1B"/>
+            <path d="M46 29 q11 1 9 11 q-7 -2 -10 -6 z" fill="#D7263D" stroke="#1B1B1B" stroke-width="2.5" stroke-linejoin="round"/>
+        </symbol>
+    </svg>
+
     <main class="app">
 
-        <!-- Home -->
+        <!-- ================== Home ================== -->
         <section id="home" class="view" aria-labelledby="home-title">
-            <header class="page-header">
+            <header class="home-header">
+                <svg class="mascot" aria-hidden="true"><use href="#kili"/></svg>
                 <div>
-                    <h1 id="home-title" class="greeting">Namaskaaram,<br>UserName!</h1>
-                    <p class="streak">🔥 5 days</p>
+                    <p class="logo" lang="ml">കഥകൾ</p>
+                    <h1 id="home-title" class="page-title">Namaskaaram, Anita!</h1>
                 </div>
-                <span class="avatar avatar-large" aria-hidden="true"></span>
             </header>
 
-            <article class="card card-gray">
-                <h2 class="card-title">Today's Challenge</h2>
-                <p class="card-subtitle">Review 5 words</p>
-                <p class="muted small">About 2 minutes · keeps your streak going</p>
-                <button class="button button-dark button-right">Ready for the challenge?</button>
+            <!-- Stat bar (real numbers come from localStorage in the next step) -->
+            <ul class="stat-bar" aria-label="Your stats">
+                <li class="stat-chip chip-red"><span aria-hidden="true">🔥</span> <strong>0</strong> day streak</li>
+                <li class="stat-chip chip-blue"><span aria-hidden="true">📖</span> <strong>0</strong> words</li>
+                <li class="stat-chip chip-yellow"><span aria-hidden="true">⭐</span> <strong>0</strong> stars</li>
+            </ul>
+
+            <article class="card card-green continue-card">
+                <div class="card-body">
+                    <p class="eyebrow">Continue · Mission 1</p>
+                    <h2 class="card-title">Namaskaaram!</h2>
+                    <p class="small">Greet your neighbor auntie</p>
+                    <div class="mini-progress" aria-hidden="true"><span style="width: 0%"></span></div>
+                </div>
+                <button class="button button-yellow" data-target="mission">Continue</button>
             </article>
 
-            <article class="card card-outline">
-                <h2 class="card-title">Last mission</h2>
-                <p class="muted small">Mission 1 · Namaskaaram!</p>
-                <button class="button button-dark button-center" data-target="mission">Continue Mission</button>
+            <article class="card card-yellow challenge-card">
+                <span class="starburst starburst-red" aria-hidden="true">2 min</span>
+                <p class="eyebrow">Today's challenge</p>
+                <h2 class="card-title">Review 5 words</h2>
+                <p class="small">Keep your streak going</p>
+                <button class="button button-green">Start challenge</button>
             </article>
 
-            <article class="card card-dark word-card">
+            <article class="card card-blue word-card">
+                <span class="starburst starburst-yellow" aria-hidden="true">NEW!</span>
                 <div>
-                    <h2 class="card-title">Word of the day</h2>
+                    <p class="eyebrow">Word of the day</p>
                     <p class="big-word" lang="ml">ചായ</p>
                     <p class="small">chaaya · tea</p>
                 </div>
@@ -46,63 +73,64 @@
             </article>
         </section>
 
-        <!-- Mission Map -->
+        <!-- ================== Mission Map ================== -->
         <section id="mission-map" class="view" aria-labelledby="map-title" hidden>
-            <header>
-                <h1 id="map-title" class="page-title">Mission Map</h1>
-                <p class="muted small">Where to next?</p>
-            </header>
+            <h1 id="map-title" class="visually-hidden">Mission Map</h1>
+
+            <div class="unit-banner">
+                <p class="eyebrow">Unit 1</p>
+                <p class="unit-title">Everyday Kerala</p>
+            </div>
 
             <ol class="mission-path">
-                <li class="mission-item state-done">
-                    <span class="mission-node" aria-hidden="true">✓</span>
-                    <div>
-                        <p class="mission-number">Mission 1</p>
-                        <h2 class="mission-name">Namaskaaram!</h2>
-                    </div>
-                </li>
                 <li class="mission-item state-current">
-                    <span class="mission-node" aria-hidden="true">▶</span>
-                    <div>
-                        <p class="mission-number">Mission 2</p>
-                        <h2 class="mission-name">Meeting the family</h2>
-                    </div>
+                    <span class="start-tag" aria-hidden="true">START</span>
+                    <button class="mission-node" data-target="mission" aria-label="Mission 1: Namaskaaram! Up next">▶</button>
+                    <p class="mission-name">Namaskaaram!</p>
                 </li>
                 <li class="mission-item state-locked">
-                    <span class="mission-node" aria-hidden="true"></span>
-                    <div>
-                        <p class="mission-number">Mission 3</p>
-                        <h2 class="mission-name">Chai at the Thattukada</h2>
-                    </div>
+                    <span class="mission-node" aria-hidden="true">🔒</span>
+                    <p class="mission-name">Meeting the family</p>
                 </li>
                 <li class="mission-item state-locked">
-                    <span class="mission-node" aria-hidden="true"></span>
-                    <div>
-                        <p class="mission-number">Mission 4</p>
-                        <h2 class="mission-name">Catching the KSRTC bus</h2>
-                    </div>
+                    <span class="mission-node" aria-hidden="true">🔒</span>
+                    <p class="mission-name">Chai at the Thattukada</p>
+                </li>
+                <li class="mission-item state-locked">
+                    <span class="mission-node" aria-hidden="true">🔒</span>
+                    <p class="mission-name">Catching the KSRTC bus</p>
+                </li>
+                <li class="mission-item state-locked">
+                    <span class="mission-node" aria-hidden="true">🔒</span>
+                    <p class="mission-name">At the fish market</p>
+                </li>
+                <li class="mission-item state-locked">
+                    <span class="mission-node chest" aria-hidden="true">🎁</span>
+                    <p class="mission-name">Onam sadya</p>
                 </li>
             </ol>
         </section>
 
-        <!-- Mission (gameplay) -->
+        <!-- ================== Mission (gameplay) ================== -->
         <section id="mission" class="view" aria-labelledby="mission-title" hidden>
             <div class="mission-top">
-                <button class="icon-button plain" data-target="home" aria-label="Leave mission">✕</button>
+                <button class="icon-button plain" data-target="mission-map" aria-label="Leave mission">✕</button>
                 <div class="progress-track">
                     <div id="progress-fill" class="progress-fill"></div>
                 </div>
-                <span id="progress-count" class="muted small">1/3</span>
+                <span id="progress-count" class="progress-count">1/3</span>
             </div>
 
             <h1 id="mission-title" class="visually-hidden">Mission 1: Namaskaaram!</h1>
 
-            <div class="image-placeholder">Image</div>
-
-            <div class="speech">
-                <span class="avatar" aria-hidden="true"></span>
-                <!-- Filled by view.js -->
-                <div id="speech" class="speech-bubble"></div>
+            <!-- Comic panel: the character and their speech bubble -->
+            <div class="comic-panel">
+                <p class="panel-caption">Mission 1 · Namaskaaram!</p>
+                <div class="speech">
+                    <span id="speaker-avatar" class="speaker-avatar" aria-hidden="true">🙂</span>
+                    <!-- Filled by view.js -->
+                    <div id="speech" class="speech-bubble"></div>
+                </div>
             </div>
 
             <h2 class="small-heading">Choose your reply</h2>
@@ -111,59 +139,65 @@
             <p id="feedback" class="feedback" aria-live="polite"></p>
 
             <div class="mission-actions">
-                <button id="hint-button" class="button button-outline">💡 Hint</button>
-                <button id="check-button" class="button button-dark grow">Check answer</button>
+                <button id="hint-button" class="button button-white">💡 Hint</button>
+                <button id="check-button" class="button button-green grow">Check</button>
+            </div>
+
+            <!-- Result sheet: slides up after Check, Duolingo style -->
+            <div id="result-sheet" class="result-sheet" role="status" aria-live="polite" hidden>
+                <div class="result-inner">
+                    <svg class="mascot mascot-small" aria-hidden="true"><use href="#kili"/></svg>
+                    <div class="result-text">
+                        <p id="result-title" class="result-title"></p>
+                        <p id="result-message"></p>
+                    </div>
+                </div>
+                <button id="result-button" class="button grow">Continue</button>
             </div>
         </section>
 
-        <!-- Practice -->
+        <!-- ================== Practice ================== -->
         <section id="practice" class="view" aria-labelledby="practice-title" hidden>
-            <header class="bar-header">
-                <button class="icon-button plain light" data-target="home" aria-label="Back">‹</button>
-                <h1 id="practice-title" class="bar-title">Practice flashcards</h1>
+            <header class="page-header">
+                <h1 id="practice-title" class="page-title">Practice</h1>
+                <p class="small muted">Flashcards from your missions</p>
             </header>
 
             <button class="flashcard">
-                <span class="flashcard-top">
-                    <span class="big-line" lang="ml">ചായക്ക് പഞ്ചസാര വേണോ?</span>
-                    <span aria-hidden="true">🔊</span>
-                </span>
-                <span class="translit">Chaayakku panchasaara veno?</span>
+                <span class="starburst starburst-yellow" aria-hidden="true">Tap!</span>
+                <span class="big-word" lang="ml">നമസ്കാരം</span>
+                <span class="translit">namaskaaram</span>
+                <span class="small muted">Tap to see the meaning</span>
             </button>
-            <p class="muted small center">Tap the card to flip</p>
+
+            <article class="card card-dashed">
+                <p class="eyebrow">Coming next</p>
+                <h2 class="card-title">Practice chat with Kili</h2>
+                <p class="small">Have a short conversation in each mission's scene, with hints when you get stuck.</p>
+            </article>
         </section>
 
-        <!-- Progress -->
+        <!-- ================== Progress ================== -->
         <section id="progress" class="view" aria-labelledby="progress-title" hidden>
-            <header class="page-header">
-                <h1 id="progress-title" class="greeting">Great progress,<br>UserName!</h1>
-                <span class="avatar avatar-large" aria-hidden="true"></span>
+            <header class="home-header">
+                <svg class="mascot" aria-hidden="true"><use href="#kili"/></svg>
+                <h1 id="progress-title" class="page-title">Great progress, Anita!</h1>
             </header>
 
-            <h2 class="small-heading">Progress last week</h2>
-            <div class="chart-placeholder">Chart coming soon</div>
-
             <div class="stat-grid">
-                <div class="stat stat-dark">
-                    <p class="small">Streak</p>
-                    <p class="stat-number">🔥 30</p>
-                    <p class="small">days</p>
-                </div>
-                <div class="stat">
-                    <p class="small">Words learned</p>
-                    <p class="stat-number">30</p>
-                </div>
+                <div class="stat card-red"><p class="stat-number">🔥 0</p><p class="small">Day streak</p></div>
+                <div class="stat card-blue"><p class="stat-number">0</p><p class="small">Words learned</p></div>
+                <div class="stat card-green"><p class="stat-number">0</p><p class="small">Missions done</p></div>
+                <div class="stat card-yellow"><p class="stat-number">⭐ 0</p><p class="small">Stars</p></div>
             </div>
 
-            <div class="stat stat-row">
-                <p class="small-heading">Missions completed</p>
-                <p class="stat-number">1</p>
-            </div>
+            <h2 class="small-heading">Words learned this week</h2>
+            <div class="chart-placeholder">Chart coming soon</div>
         </section>
 
     </main>
 
-    <!-- Bottom navigation -->
+    <!-- ================== Bottom navigation ================== -->
     <nav class="bottom-nav" aria-label="Main">
         <button class="nav-button is-active" data-target="home">
             <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">

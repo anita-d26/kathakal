@@ -4,6 +4,7 @@
             "id": 1,
             "title": "Namaskaaram!",
             "speaker": "Neighbor auntie",
+            "avatar": "👩🏽",
             "lines": [
                 {
                     "prompt": { "ml": "നമസ്കാരം!", "tr": "namaskaaram!", "en": "Hello!" },

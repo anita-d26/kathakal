@@ -1,24 +1,31 @@
-/* styles.css */
+/* styles.css: Kathakal
+   Look: Duolingo-style chunky, pressable UI + Balarama comic style
+   (bold colors, thick dark outlines, speech bubbles, starburst badges) */
 
 /* ================== Design Variables ==================== */
 :root {
-    /* Color Variables (from the Kerala mood board) */
-    --color-dark: #4F5A28;          /* olive: dark cards, buttons (dark gray in wireframes) */
-    --color-dark-tint: #EEF0E2;     /* selected choice */
-    --color-accent: #A8323E;        /* kumkum red: streak */
-    --color-highlight: #F2C94C;     /* turmeric: current mission */
-    --color-gray: #E8E3D6;          /* placeholders, gray cards */
-    --color-background: #FBF6EA;    /* cream page */
-    --color-surface: #FFFFFF;       /* cards */
-    --color-ink: #2B2118;           /* body text */
-    --color-muted: #6B5E50;         /* secondary text */
-    --color-line: #D9CFBC;          /* borders */
-    --color-on-dark: #FFFFFF;       /* text on dark fills */
+    /* Color Variables: bright Kerala comic palette */
+    --color-green: #1F7A35;         /* leaf green: main buttons, done missions */
+    --color-green-light: #3BAF4F;   /* Kili's feathers, progress fill */
+    --color-green-tint: #DFF5E1;
+    --color-yellow: #FFC93C;        /* turmeric: current mission, highlights */
+    --color-yellow-tint: #FFF1C2;
+    --color-red: #C8102E;           /* kumkum red: streak, wrong answers */
+    --color-red-tint: #FDE2E4;
+    --color-blue: #1565C0;          /* peacock blue: unit banner, words */
+    --color-blue-tint: #DDEBFB;
+    --color-background: #FFF8E7;    /* warm paper, like a comic page */
+    --color-surface: #FFFFFF;
+    --color-ink: #1B1B1B;           /* text and comic outlines */
+    --color-muted: #5C5346;
+    --color-gray: #E5DED0;          /* locked missions, empty tracks */
+    --color-on-dark: #FFFFFF;
 
     /* Typography Variables */
-    --font-display: 'Baloo Chettan 2', sans-serif;   /* headings and Malayalam */
-    --font-body: 'Nunito', Arial, sans-serif;         /* everything else */
-    --font-size-small: 0.85rem;
+    --font-body: 'Nunito', Arial, sans-serif;
+    --font-malayalam: 'Baloo Chettan 2', 'Nunito', sans-serif;  /* clear Malayalam for learning */
+    --font-comic: 'Chilanka', 'Baloo Chettan 2', cursive;       /* hand-lettered logo and captions */
+    --font-size-small: 0.88rem;
 
     /* Spacing Variables */
     --space-1: 0.5rem;
@@ -26,12 +33,17 @@
     --space-3: 1.5rem;
     --space-4: 2rem;
 
+    /* Comic look: outlines and the chunky "3D" bottom edge */
+    --outline: 2.5px solid var(--color-ink);
+    --lift: 0 4px 0 var(--color-ink);
+    --lift-pressed: 0 1px 0 var(--color-ink);
+
     /* Shape and Sizing Variables */
-    --radius: 1rem;
+    --radius: 1.1rem;
     --radius-pill: 999px;
     --page-width: 30rem;
     --nav-height: 4.5rem;
-    --touch-target: 2.75rem;    /* 44px minimum tap area */
+    --touch-target: 2.9rem;
 }
 
 
@@ -45,6 +57,9 @@ body {
     font-family: var(--font-body);
     color: var(--color-ink);
     background-color: var(--color-background);
+    /* faint halftone dots, like printed comics */
+    background-image: radial-gradient(rgba(27, 27, 27, 0.06) 1px, transparent 1.5px);
+    background-size: 14px 14px;
     line-height: 1.5;
 }
 
@@ -66,15 +81,15 @@ button {
     color: inherit;
 }
 
-/* Malayalam letters are tall, so give them extra line height */
+/* Malayalam is tall, so it gets its own font and extra line height */
 [lang="ml"] {
-    font-family: var(--font-display);
+    font-family: var(--font-malayalam);
     line-height: 1.5;
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
 }
 
 .visually-hidden {
@@ -95,41 +110,50 @@ button {
     font-size: var(--font-size-small);
 }
 
-.center {
-    text-align: center;
+.page-title {
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.2;
 }
 
-.page-title,
-.greeting {
-    font-family: var(--font-body);
-    font-size: 1.4rem;
-    font-weight: 800;
+.logo {
+    font-family: var(--font-comic);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--color-red);
+}
+
+.eyebrow {
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 900;
     line-height: 1.25;
 }
 
-.card-title,
 .small-heading {
     font-size: 1rem;
-    font-weight: 800;
-}
-
-.card-subtitle {
-    font-weight: 700;
+    font-weight: 900;
 }
 
 .big-word {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.3rem;
+    font-weight: 800;
 }
 
 .big-line {
-    font-size: 1.4rem;
-    font-weight: 700;
+    font-size: 1.5rem;
+    font-weight: 800;
 }
 
 .translit {
-    font-weight: 700;
-    color: var(--color-dark);
+    font-weight: 800;
+    color: var(--color-green);
 }
 
 
@@ -140,7 +164,6 @@ button {
     padding: var(--space-3) var(--space-2) calc(var(--nav-height) + var(--space-3));
 }
 
-/* Each page stacks its content in one column */
 .view {
     display: flex;
     flex-direction: column;
@@ -152,65 +175,80 @@ button {
     display: none;
 }
 
-/* Greeting on the left, avatar on the right */
+/* During a mission the nav hides so players can focus */
+body.in-mission .bottom-nav {
+    display: none;
+}
+
+body.in-mission .app {
+    padding-bottom: var(--space-4);
+}
+
+
+/* ================== Mascot ==================== */
+.mascot {
+    flex: 0 0 4rem;
+    width: 4rem;
+    height: 4rem;
+}
+
+.mascot-small {
+    flex-basis: 3.25rem;
+    width: 3.25rem;
+    height: 3.25rem;
+}
+
+.home-header,
 .page-header {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.page-header {
+    flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-2);
+    gap: 0;
 }
 
 
 /* ================== Shared Components ==================== */
 
-/* Avatar circles */
-.avatar {
-    flex: 0 0 2.5rem;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    background-color: var(--color-gray);
-}
-
-.avatar-large {
-    flex-basis: 3rem;
-    width: 3rem;
-    height: 3rem;
-}
-
-/* Streak pill */
-.streak {
-    display: inline-block;
-    margin-top: var(--space-1);
-    padding: 0.15rem 0.7rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--color-gray);
-    color: var(--color-accent);
-    font-size: var(--font-size-small);
-    font-weight: 800;
-}
-
-/* Cards */
+/* Comic cards: thick outline + chunky bottom edge */
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.3rem;
     padding: var(--space-2);
-    border-radius: var(--radius);
-}
-
-.card-gray {
-    background-color: var(--color-gray);
-}
-
-.card-outline {
     background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
+    border: var(--outline);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
 }
 
-.card-dark {
-    background-color: var(--color-dark);
-    color: var(--color-on-dark);
+.card-green  { background-color: var(--color-green-tint); }
+.card-yellow { background-color: var(--color-yellow-tint); }
+.card-red    { background-color: var(--color-red-tint); }
+.card-blue   { background-color: var(--color-blue-tint); }
+
+.card-dashed {
+    border-style: dashed;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+.continue-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
 }
 
 .word-card {
@@ -219,32 +257,55 @@ button {
     align-items: center;
 }
 
-/* Buttons */
+/* Small progress bar inside the Continue card */
+.mini-progress {
+    height: 0.6rem;
+    margin-top: 0.25rem;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    overflow: hidden;
+}
+
+.mini-progress span {
+    display: block;
+    height: 100%;
+    background-color: var(--color-green-light);
+}
+
+/* Chunky, pressable buttons */
 .button {
     min-height: var(--touch-target);
-    padding: 0.5rem 1.2rem;
-    border: 2px solid transparent;
+    padding: 0.55rem 1.3rem;
+    border: var(--outline);
     border-radius: var(--radius-pill);
-    font-weight: 800;
+    box-shadow: var(--lift);
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
     cursor: pointer;
+    transition: transform 0.08s, box-shadow 0.08s;
 }
 
-.button-dark {
-    background-color: var(--color-dark);
-    color: var(--color-on-dark);
+/* Pressing pushes the button down onto its edge */
+.button:active {
+    transform: translateY(3px);
+    box-shadow: var(--lift-pressed);
 }
 
-.button-outline {
-    background-color: var(--color-surface);
-    border-color: var(--color-ink);
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.button-right {
-    align-self: flex-end;
-}
+.button-green  { background-color: var(--color-green); color: var(--color-on-dark); }
+.button-yellow { background-color: var(--color-yellow); color: var(--color-ink); }
+.button-red    { background-color: var(--color-red); color: var(--color-on-dark); }
+.button-white  { background-color: var(--color-surface); color: var(--color-ink); }
 
-.button-center {
-    align-self: center;
+.challenge-card .button {
+    align-self: flex-start;
+    margin-top: var(--space-1);
 }
 
 .grow {
@@ -254,103 +315,175 @@ button {
 .icon-button {
     display: grid;
     place-items: center;
+    flex: 0 0 var(--touch-target);
     width: var(--touch-target);
     height: var(--touch-target);
-    border: none;
+    border: var(--outline);
     border-radius: 50%;
     background-color: var(--color-surface);
+    box-shadow: var(--lift);
+    font-size: 1.1rem;
     cursor: pointer;
 }
 
 .icon-button.plain {
+    border: none;
+    box-shadow: none;
     background: none;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
 }
 
-.icon-button.light {
-    color: var(--color-on-dark);
+/* Starburst badges, like the "FREE" stickers on Balarama covers */
+.starburst {
+    position: absolute;
+    top: -0.9rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-align: center;
+    transform: rotate(12deg);
+    clip-path: polygon(50% 0%, 61% 15%, 79% 9%, 79% 27%, 96% 34%, 86% 50%, 96% 66%, 79% 73%, 79% 91%, 61% 85%, 50% 100%, 39% 85%, 21% 91%, 21% 73%, 4% 66%, 14% 50%, 4% 34%, 21% 27%, 21% 9%, 39% 15%);
 }
 
-/* Gray placeholder boxes (images, charts) */
-.image-placeholder,
+.starburst-red    { background-color: var(--color-red); color: var(--color-on-dark); }
+.starburst-yellow { background-color: var(--color-yellow); color: var(--color-ink); }
+
+/* Gray placeholder boxes */
 .chart-placeholder {
     display: grid;
     place-items: center;
     min-height: 9rem;
+    border: var(--outline);
+    border-style: dashed;
     border-radius: var(--radius);
-    background-color: var(--color-gray);
     color: var(--color-muted);
+    font-weight: 800;
+}
+
+
+/* ================== Home: stat bar ==================== */
+.stat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.stat-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.8rem;
+    border: var(--outline);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-small);
     font-weight: 700;
 }
 
+.chip-red    { background-color: var(--color-red-tint); }
+.chip-blue   { background-color: var(--color-blue-tint); }
+.chip-yellow { background-color: var(--color-yellow-tint); }
+
 
 /* ================== Mission Map ==================== */
+.unit-banner {
+    padding: var(--space-2);
+    background-color: var(--color-blue);
+    color: var(--color-on-dark);
+    border: var(--outline);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
+}
+
+.unit-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
 .mission-path {
-    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    padding: var(--space-2) 0;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
 }
 
-/* Dashed path running behind the nodes */
-.mission-path::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    border-left: 3px dashed var(--color-line);
-}
-
+/* Each mission shifts left or right to make a winding path */
 .mission-item {
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: var(--space-2);
-    width: 55%;
+    gap: 0.3rem;
+    width: 9rem;
+    transform: translateX(var(--shift, 0));
 }
 
-/* Zigzag: every other mission sits on the right */
-.mission-item:nth-child(even) {
-    align-self: flex-end;
-    flex-direction: row-reverse;
-    text-align: right;
-}
+.mission-item:nth-child(4n+2) { --shift: -4.5rem; }
+.mission-item:nth-child(4n+4) { --shift: 4.5rem; }
 
 .mission-node {
     display: grid;
     place-items: center;
-    flex: 0 0 3.25rem;
-    height: 3.25rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: var(--outline);
     border-radius: 50%;
+    box-shadow: 0 6px 0 var(--color-ink);
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+button.mission-node {
+    cursor: pointer;
+}
+
+button.mission-node:active {
+    transform: translateY(4px);
+    box-shadow: var(--lift-pressed);
+}
+
+.state-done .mission-node    { background-color: var(--color-green); color: var(--color-on-dark); }
+.state-current .mission-node { background-color: var(--color-yellow); }
+.state-locked .mission-node  { background-color: var(--color-gray); }
+
+.mission-name {
+    font-size: var(--font-size-small);
     font-weight: 800;
-    font-size: 1.1rem;
+    text-align: center;
+    line-height: 1.25;
 }
 
-.state-done .mission-node {
-    background-color: var(--color-dark);
-    color: var(--color-on-dark);
-}
-
-.state-current .mission-node {
-    background-color: var(--color-highlight);
-    box-shadow: 0 0 0 4px var(--color-background), 0 0 0 6px var(--color-highlight);
-}
-
-.state-locked .mission-node {
-    background-color: var(--color-gray);
-}
-
-.mission-number {
-    font-size: 0.75rem;
+.state-locked .mission-name {
     color: var(--color-muted);
 }
 
-.mission-name {
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    font-weight: 800;
+/* "START" speech-bubble tag above the current mission */
+.start-tag {
+    position: relative;
+    padding: 0.15rem 0.7rem;
+    border: var(--outline);
+    border-radius: 0.6rem;
+    background-color: var(--color-surface);
+    color: var(--color-green);
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
+.start-tag::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.45rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    background-color: var(--color-surface);
+    border-right: var(--outline);
+    border-bottom: var(--outline);
+    transform: translateX(-50%) rotate(45deg);
 }
 
 
@@ -363,7 +496,8 @@ button {
 
 .progress-track {
     flex: 1;
-    height: 0.5rem;
+    height: 1rem;
+    border: var(--outline);
     border-radius: var(--radius-pill);
     background-color: var(--color-gray);
     overflow: hidden;
@@ -372,28 +506,86 @@ button {
 .progress-fill {
     width: 0%;
     height: 100%;
-    background-color: var(--color-dark);
+    background-color: var(--color-green-light);
     transition: width 0.3s;
+}
+
+.progress-count {
+    font-weight: 900;
+}
+
+/* The comic panel that frames each scene */
+.comic-panel {
+    position: relative;
+    padding: var(--space-3) var(--space-2) var(--space-2);
+    border: 3px solid var(--color-ink);
+    border-radius: 0.4rem;
+    background-color: var(--color-yellow-tint);
+    background-image: radial-gradient(rgba(200, 16, 46, 0.12) 1.5px, transparent 2px);
+    background-size: 12px 12px;
+    box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+/* Caption box in the corner, like a comic narration box */
+.panel-caption {
+    position: absolute;
+    top: -0.85rem;
+    left: 0.75rem;
+    padding: 0.1rem 0.6rem;
+    border: var(--outline);
+    background-color: var(--color-yellow);
+    font-family: var(--font-comic);
+    font-size: 1rem;
+    font-weight: 700;
 }
 
 .speech {
     display: flex;
-    align-items: flex-start;
-    gap: var(--space-1);
+    align-items: flex-end;
+    gap: var(--space-2);
 }
 
+.speaker-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 3.5rem;
+    height: 3.5rem;
+    border: var(--outline);
+    border-radius: 50%;
+    background-color: var(--color-blue);
+    color: var(--color-on-dark);
+    font-family: var(--font-malayalam);
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* Speech bubble with a tail pointing at the speaker */
 .speech-bubble {
+    position: relative;
     flex: 1;
     padding: 0.75rem var(--space-2);
     background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
+    border: var(--outline);
+    border-radius: 1.4rem;
+}
+
+.speech-bubble::before {
+    content: "";
+    position: absolute;
+    left: -0.6rem;
+    bottom: 0.9rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--color-surface);
+    border-left: var(--outline);
+    border-bottom: var(--outline);
+    transform: rotate(45deg);
 }
 
 .choices {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 0.7rem;
 }
 
 .choice {
@@ -405,20 +597,27 @@ button {
     padding: 0.6rem var(--space-2);
     text-align: left;
     background-color: var(--color-surface);
-    border: 2px solid var(--color-line);
+    border: var(--outline);
     border-radius: var(--radius);
+    box-shadow: var(--lift);
     cursor: pointer;
+    transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.choice:active {
+    transform: translateY(3px);
+    box-shadow: var(--lift-pressed);
 }
 
 .choice-letter {
     display: grid;
     place-items: center;
-    flex: 0 0 1.75rem;
-    height: 1.75rem;
+    flex: 0 0 2rem;
+    height: 2rem;
+    border: 2px solid var(--color-ink);
     border-radius: 50%;
-    background-color: var(--color-gray);
     font-size: var(--font-size-small);
-    font-weight: 800;
+    font-weight: 900;
 }
 
 .choice-text {
@@ -426,19 +625,41 @@ button {
     flex-direction: column;
 }
 
+.choice-text [lang="ml"] {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
 .choice.is-selected {
-    border-color: var(--color-dark);
-    background-color: var(--color-dark-tint);
+    background-color: var(--color-blue-tint);
+    border-color: var(--color-blue);
 }
 
 .choice.is-selected .choice-letter {
-    background-color: var(--color-dark);
+    background-color: var(--color-blue);
+    border-color: var(--color-blue);
     color: var(--color-on-dark);
+}
+
+.choice.is-correct {
+    background-color: var(--color-green-tint);
+    border-color: var(--color-green);
+}
+
+.choice.is-wrong {
+    background-color: var(--color-red-tint);
+    border-color: var(--color-red);
+    cursor: not-allowed;
+}
+
+.choice:disabled {
+    transform: none;
 }
 
 .feedback {
     min-height: 1.5rem;
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--color-red);
 }
 
 .mission-actions {
@@ -446,42 +667,73 @@ button {
     gap: var(--space-1);
 }
 
-
-/* ================== Practice ==================== */
-.bar-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    margin: calc(var(--space-3) * -1) calc(var(--space-2) * -1) 0;
-    padding: var(--space-1) var(--space-2);
-    background-color: var(--color-dark);
-    color: var(--color-on-dark);
-}
-
-.bar-title {
-    font-size: 1rem;
-    font-weight: 800;
-}
-
-.flashcard {
+/* Result sheet that slides up from the bottom after Check */
+.result-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: var(--space-1);
-    min-height: 12rem;
-    margin-top: var(--space-4);
-    padding: var(--space-3);
-    text-align: left;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
-    cursor: pointer;
+    gap: var(--space-2);
+    padding: var(--space-2) max(var(--space-2), calc((100% - var(--page-width)) / 2 + var(--space-2))) var(--space-3);
+    border-top: 3px solid var(--color-ink);
+    animation: slide-up 0.25s ease-out;
 }
 
-.flashcard-top {
+.result-sheet[hidden] {
+    display: none;
+}
+
+.result-sheet.is-correct { background-color: var(--color-green-tint); }
+.result-sheet.is-wrong   { background-color: var(--color-red-tint); }
+
+.result-inner {
     display: flex;
-    justify-content: space-between;
-    gap: var(--space-1);
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.result-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+.is-correct .result-title { color: var(--color-green); }
+.is-wrong .result-title   { color: var(--color-red); }
+
+.is-correct #result-button { background-color: var(--color-green); color: var(--color-on-dark); }
+.is-wrong #result-button   { background-color: var(--color-red); color: var(--color-on-dark); }
+
+@keyframes slide-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+/* Respect users who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+    .result-sheet { animation: none; }
+    .button, .choice { transition: none; }
+}
+
+
+/* ================== Practice ==================== */
+.flashcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 15rem;
+    margin-top: var(--space-1);
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    border: 3px solid var(--color-ink);
+    border-radius: var(--radius);
+    box-shadow: 5px 5px 0 var(--color-ink);
+    cursor: pointer;
 }
 
 
@@ -489,34 +741,19 @@ button {
 .stat-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-1);
+    gap: var(--space-2);
 }
 
 .stat {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     padding: var(--space-2);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
+    border: var(--outline);
     border-radius: var(--radius);
-}
-
-.stat-dark {
-    background-color: var(--color-dark);
-    color: var(--color-on-dark);
-    border: none;
-}
-
-.stat-row {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    box-shadow: var(--lift);
 }
 
 .stat-number {
     font-size: 1.8rem;
-    font-weight: 800;
+    font-weight: 900;
 }
 
 
@@ -531,29 +768,31 @@ button {
     gap: var(--space-1);
     height: var(--nav-height);
     padding: var(--space-1);
-    background-color: var(--color-gray);
+    background-color: var(--color-surface);
+    border-top: var(--outline);
 }
 
 .nav-button {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.15rem;
     flex: 1;
     max-width: 6.5rem;
-    border: none;
+    border: 2px solid transparent;
     border-radius: var(--radius);
     background: none;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--color-muted);
     cursor: pointer;
 }
 
 .nav-button.is-active {
-    background-color: var(--color-surface);
-    color: var(--color-dark);
+    background-color: var(--color-green-tint);
+    border-color: var(--color-ink);
+    color: var(--color-green);
 }
 
 .nav-icon {
