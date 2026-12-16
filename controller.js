@@ -136,6 +136,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#hint-button").addEventListener("click", handleHintClick);
     document.querySelector("#result-button").addEventListener("click", handleResultClick);
 
+    gameModel.loadProgress(); // Load saved progress or start new if there isn't any
+
     // Load mission data
     try {
         await gameModel.loadMissions();

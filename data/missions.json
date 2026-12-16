@@ -3,6 +3,7 @@
         {
             "id": 1,
             "title": "Namaskaaram!",
+            "goal": "Greet your neighbor auntie",
             "speaker": "Neighbor auntie",
             "avatar": "👩🏽",
             "lines": [
@@ -31,6 +32,75 @@
                     ]
                 }
             ]
-        }
+        },
+        {
+            "id": 2,
+            "title": "Meeting the family",
+            "goal": "Talk about your family with Ammachi",
+            "speaker": "Ammachi (grandma)",
+            "avatar": "👵🏽",
+            "lines": [
+                {
+                    "prompt": { "ml": "ഇത് ആരാ?", "tr": "ithu aaraa?", "en": "Who is this?" },
+                    "choices": [
+                        { "ml": "ചായ വേണം", "tr": "chaaya venam", "en": "I want tea", "correct": false },
+                        { "ml": "ഇത് എന്റെ അമ്മ", "tr": "ithu ente amma", "en": "This is my mother", "correct": true },
+                        { "ml": "നന്ദി", "tr": "nandi", "en": "Thank you", "correct": false }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "അച്ഛൻ എവിടെ?", "tr": "achan evide?", "en": "Where is your father?" },
+                    "choices": [
+                        { "ml": "അച്ഛൻ വീട്ടിൽ ഉണ്ട്", "tr": "achan veettil undu", "en": "Father is at home", "correct": true },
+                        { "ml": "എന്റെ പേര് മീര", "tr": "ente peru Meera", "en": "My name is Meera", "correct": false },
+                        { "ml": "സുഖമാണ്", "tr": "sukhamaanu", "en": "I'm doing well", "correct": false }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "ചേട്ടൻ ഉണ്ടോ?", "tr": "chettan undo?", "en": "Do you have an older brother?" },
+                    "choices": [
+                        { "ml": "ഇത് എന്റെ അമ്മ", "tr": "ithu ente amma", "en": "This is my mother", "correct": false },
+                        { "ml": "വെള്ളം", "tr": "vellam", "en": "Water", "correct": false },
+                        { "ml": "ഇല്ല, ചേച്ചി ഉണ്ട്", "tr": "illa, chechi undu", "en": "No, I have an older sister", "correct": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Chai at the Thattukada",
+            "goal": "Order tea at a roadside stall",
+            "speaker": "Tea stall chettan",
+            "avatar": "🧔🏽",
+            "lines": [
+                {
+                    "prompt": { "ml": "എന്താ വേണ്ടത്?", "tr": "enthaa vendathu?", "en": "What would you like?" },
+                    "choices": [
+                        { "ml": "ഒരു ചായ വേണം", "tr": "oru chaaya venam", "en": "I'd like one tea", "correct": true },
+                        { "ml": "അച്ഛൻ വീട്ടിൽ ഉണ്ട്", "tr": "achan veettil undu", "en": "Father is at home", "correct": false },
+                        { "ml": "നമസ്കാരം!", "tr": "namaskaaram!", "en": "Hello!", "correct": false }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "പഞ്ചസാര വേണോ?", "tr": "panchasaara veno?", "en": "Do you want sugar?" },
+                    "choices": [
+                        { "ml": "സുഖമാണ്", "tr": "sukhamaanu", "en": "I'm doing well", "correct": false },
+                        { "ml": "കുറച്ച് മതി", "tr": "kurachu mathi", "en": "Just a little", "correct": true },
+                        { "ml": "ഇത് എന്റെ അമ്മ", "tr": "ithu ente amma", "en": "This is my mother", "correct": false }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "പത്ത് രൂപ.", "tr": "pathu roopa.", "en": "Ten rupees." },
+                    "choices": [
+                        { "ml": "ചായ", "tr": "chaaya", "en": "Tea", "correct": false },
+                        { "ml": "ഇല്ല, ചേച്ചി ഉണ്ട്", "tr": "illa, chechi undu", "en": "No, I have an older sister", "correct": false },
+                        { "ml": "ഇതാ, നന്ദി!", "tr": "ithaa, nandi!", "en": "Here you go, thanks!", "correct": true }
+                    ]
+                }
+            ]
+        },
+        { "id": 4, "title": "Catching the KSRTC bus", "goal": "Coming soon", "lines": [] },
+        { "id": 5, "title": "At the fish market", "goal": "Coming soon", "lines": [] },
+        { "id": 6, "title": "Onam sadya", "goal": "Coming soon", "icon": "🎁", "lines": [] }
     ]
 }
