@@ -39,13 +39,15 @@ const missionState = {
     missionId: 1,
     lineIndex: 0,
     selected: null,
-    next: null          // what the result sheet's button does: "retry", "next" or "finish"
+    next: null,         // what the result sheet's button does: "retry", "next" or "finish"
+    mistakes: 0          // number of mistakes made in the current mission
 };
 
 function startMission(id) {
     if (gameModel.missions.length === 0) return;   // data not loaded yet
     missionState.missionId = id;
     missionState.lineIndex = 0;
+    missionState.mistakes = 0;
     showCurrentLine();
 }
 
@@ -89,6 +91,7 @@ function handleCheckClick() {
         gameView.showResult(true, "നന്നായി! Well done!", `"${chosen.tr}" means "${chosen.en}"`,
             isLastLine ? "Finish mission" : "Continue");
     } else {
+        missionState.mistakes++;
         missionState.next = "retry";
         gameView.showResult(false, "Not quite", "Read the line again and try another reply.", "Try again");
     }
@@ -107,8 +110,12 @@ function handleResultClick() {
         showCurrentLine();
     } else if (missionState.next === "finish") {
         gameView.updateProgress(mission.lines.length, mission.lines.length);
+
+        const earned = gameModel.completeMission(mission.id, missionState.mistakes);
+        const stars = "⭐".repeat(earned.stars);
         missionState.next = "map";
-        gameView.showResult(true, "Mission complete! 🎉", `You finished "${mission.title}"`, "Back to the map");
+        gameView.showResult(true, `Mission complete! ${stars}`,
+            `You learned ${earned.newWords} new words`, "Back to the map");
     } else if (missionState.next === "map") {
         gameView.hideResult();
         showView("mission-map");
