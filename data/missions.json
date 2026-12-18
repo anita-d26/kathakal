@@ -144,6 +144,12 @@
                         { "ml": "ഇല്ല", "tr": "illa" },
                         { "ml": "വെള്ളം", "tr": "vellam" }
                     ]
+                },
+                {
+                    "type": "speak",
+                    "prompt": { "ml": "ഇതാ ചായ.", "tr": "ithaa chaaya.", "en": "Here's your tea." },
+                    "answer": { "ml": "നന്ദി", "tr": "nandi", "en": "Thank you" },
+                    "accept": ["nanni", "നന്ദി"]
                 }
             ]
         },

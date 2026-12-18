@@ -120,6 +120,9 @@ function showCurrentLine() {
         buildState.built = [];
         gameView.renderBuildGoal(line.answer);
         gameView.renderTiles(buildState.bank, buildState.built);
+    } else if (line.type === "speak") {
+        gameView.showReplyMode("speak");
+        gameView.renderSpeakBox(line.answer);
     } else {
         gameView.showReplyMode("choose");
         gameView.renderChoices(line.choices);
@@ -244,6 +247,74 @@ function handleHintClick() {
     gameView.showHint();
 }
 
+// ---------- Say it: speech recognition ----------
+
+// webkitSpeechRecognition / SpeechRecognition
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function handleMicClick() {
+    if (!SpeechRecognition) {
+        gameView.showSpeakStatus("This browser can't listen. Try Chrome, or tap \"Can't speak right now.\"");
+        return;
+    }
+
+    const recognizer = new SpeechRecognition();
+    recognizer.lang = "ml-IN";         // listen for Malayalam
+    recognizer.maxAlternatives = 3;    // its top 3 guesses
+
+    recognizer.onstart = () => {
+        gameView.showListening(true);
+        gameView.showSpeakStatus("Listening...");
+    };
+
+    recognizer.onresult = (event) => {
+        // Turn the guesses into a plain list of text
+        const heard = Array.from(event.results[0]).map(guess => guess.transcript);
+        gameView.showSpeakStatus(`I heard: "${heard[0]}"`);
+        checkSpokenAnswer(heard);
+    };
+
+    recognizer.onerror = (event) => {
+        const messages = {
+            "not-allowed": "Microphone is blocked. Allow it in the address bar, or skip.",
+            "no-speech": "I didn't hear anything. Tap the mic and try again.",
+            "network": "Speech needs the internet. Check your connection, or skip."
+        };
+        gameView.showSpeakStatus(messages[event.error] || "Something went wrong. Try again or skip.");
+    };
+
+    recognizer.onend = () => gameView.showListening(false);
+
+    recognizer.start();
+}
+
+function checkSpokenAnswer(heard) {
+    const mission = gameModel.getMission(missionState.missionId);
+    const line = mission.lines[missionState.lineIndex];
+    const isCorrect = gameModel.checkSpoken(missionState.missionId, missionState.lineIndex, heard);
+
+    if (isCorrect) {
+        const isLastLine = missionState.lineIndex === mission.lines.length - 1;
+        missionState.next = isLastLine ? "finish" : "next";
+        gameView.showResult(true, "നന്നായി! Well done!", `"${line.answer.tr}" means "${line.answer.en}"`,
+            isLastLine ? "Finish" : "Continue");
+    } else {
+        missionState.mistakes++;
+        missionState.next = "retry";
+        gameView.showResult(false, "Not quite", `Try saying "${line.answer.tr}" again.`, "Try again");
+    }
+}
+
+// Skip without a penalty, and show the answer so they still learn it
+function handleSkipSpeak() {
+    const mission = gameModel.getMission(missionState.missionId);
+    const line = mission.lines[missionState.lineIndex];
+    const isLastLine = missionState.lineIndex === mission.lines.length - 1;
+    missionState.next = isLastLine ? "finish" : "next";
+    gameView.showResult(true, "Skipped for now", `You'd say "${line.answer.tr}" (${line.answer.ml})`,
+        isLastLine ? "Finish" : "Continue");
+}
+
 // ---------- Practice: flashcards ----------
 
 // Which card is showing, and whether it's flipped
@@ -278,6 +349,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#check-button").addEventListener("click", handleCheckClick);
     document.querySelector("#hint-button").addEventListener("click", handleHintClick);
     document.querySelector("#result-button").addEventListener("click", handleResultClick);
+    document.querySelector("#mic-button").addEventListener("click", handleMicClick);
+    document.querySelector("#skip-speak").addEventListener("click", handleSkipSpeak);
     document.querySelector("#build-box").addEventListener("click", handleTileClick);
     document.querySelector("#type-input").addEventListener("keydown", function (event) {
         if (event.key === "Enter") {

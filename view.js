@@ -54,6 +54,7 @@ const gameView = {
         document.querySelector("#choices").hidden = mode !== "choose";
         document.querySelector("#type-box").hidden = mode !== "type";
         document.querySelector("#build-box").hidden = mode !== "build";
+        document.querySelector("#speak-box").hidden = mode !== "speak";
 
         const headings = { choose: "Choose your reply", type: "Type your reply", build: "Build your reply" };
         document.querySelector("#reply-heading").textContent = headings[mode];
@@ -112,6 +113,22 @@ const gameView = {
 
     markBuilt: function (isCorrect) {
         document.querySelector("#built-row").classList.add(isCorrect ? "is-correct" : "is-wrong");
+    },
+
+    renderSpeakBox: function (answer) {
+        document.querySelector("#speak-goal").textContent = `"${answer.en}"`;
+        this.showListening(false);
+        this.showSpeakStatus("Tap the mic and say it out loud");
+    },
+
+    showListening: function (isListening) {
+        const mic = document.querySelector("#mic-button");
+        mic.classList.toggle("is-listening", isListening);
+        mic.setAttribute("aria-label", isListening ? "Listening" : "Start speaking");
+    },
+
+    showSpeakStatus: function (message) {
+        document.querySelector("#speak-status").textContent = message;
     },
 
     // Highlight the reply the user picked

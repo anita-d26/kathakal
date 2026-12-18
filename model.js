@@ -80,6 +80,16 @@ const gameModel = {
         return builtWords.join(" ") === correct.join(" ");
     },
 
+    // The rule for "speak" lines
+    checkSpoken: function (missionId, lineIndex, heard) {
+        const line = this.getMission(missionId).lines[lineIndex];
+        const accepted = [line.answer.ml, line.answer.tr, ...(line.accept || [])].map(normalize);
+        return heard.some(text => {
+            const said = normalize(text);
+            return accepted.some(answer => said === answer || said.includes(answer));
+        });
+    },
+
     // What a new player starts with
     emptyProgress: function () {
         return {
