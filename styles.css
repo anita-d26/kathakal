@@ -761,6 +761,77 @@ button.mission-node:active {
 .type-input.is-correct { background-color: var(--color-green-tint); border-color: var(--color-green); }
 .type-input.is-wrong   { background-color: var(--color-red-tint);   border-color: var(--color-red); }
 
+/* "Build it" lines */
+.build-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* The answer row: tiles land here, on a lined "page" */
+.built-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 4.2rem;
+    padding: var(--space-1) 0;
+    border-bottom: 2.5px dashed var(--color-ink);
+}
+
+.built-row:empty::before {
+    content: "Tap the words below";
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+}
+
+.built-row.is-correct { border-bottom-color: var(--color-green); }
+.built-row.is-wrong   { border-bottom-color: var(--color-red); }
+
+.tile-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-1);
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    background-color: var(--color-surface);
+    border: var(--outline);
+    border-radius: 0.7rem;
+    box-shadow: var(--lift);
+    cursor: pointer;
+}
+
+.tile:active {
+    transform: translateY(3px);
+    box-shadow: var(--lift-pressed);
+}
+
+.tile-ml {
+    font-family: var(--font-malayalam);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.tile-tr {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}
+
+.tile.is-used {
+    background-color: var(--color-gray);
+    box-shadow: none;
+    color: transparent;
+    cursor: default;
+}
+
+.tile.is-used .tile-tr { color: transparent; }
+
 
 /* ================== Practice ==================== */
 .flashcard {

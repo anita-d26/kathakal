@@ -75,6 +75,21 @@
                     "prompt": { "ml": "സുഖമാണോ മോളേ?", "tr": "sukhamaano mole?", "en": "Are you doing well, dear?" },
                     "answer": { "ml": "സുഖമാണ്", "tr": "sukhamaanu", "en": "I'm doing well" },
                     "accept": []
+                },
+                {
+                    "type": "build",
+                    "prompt": { "ml": "ഇത് അച്ഛൻ ആണോ?", "tr": "ithu achan aano?", "en": "Is this your father?" },
+                    "answer": { "ml": "അല്ല, ഇത് എന്റെ ചേച്ചി", "tr": "alla, ithu ente chechi", "en": "No, this is my older sister" },
+                    "tiles": [
+                        { "ml": "അല്ല,", "tr": "alla," },
+                        { "ml": "ഇത്", "tr": "ithu" },
+                        { "ml": "എന്റെ", "tr": "ente" },
+                        { "ml": "ചേച്ചി", "tr": "chechi" }
+                    ],
+                    "extra": [
+                        { "ml": "അമ്മ", "tr": "amma" },
+                        { "ml": "വെള്ളം", "tr": "vellam" }
+                    ]
                 }
             ]
         },
@@ -114,6 +129,21 @@
                     "prompt": { "ml": "വേറെ എന്തെങ്കിലും?", "tr": "vere enthenkilum?", "en": "Anything else?" },
                     "answer": { "ml": "വെള്ളം", "tr": "vellam", "en": "Water" },
                     "accept": []
+                },
+                {
+                    "type": "build",
+                    "prompt": { "ml": "ചായ എങ്ങനെ ഉണ്ട്?", "tr": "chaaya engane undu?", "en": "How's the tea?" },
+                    "answer": { "ml": "ഒരു ചായ കൂടി വേണം", "tr": "oru chaaya koodi venam", "en": "I want one more tea" },
+                    "tiles": [
+                        { "ml": "ഒരു", "tr": "oru" },
+                        { "ml": "ചായ", "tr": "chaaya" },
+                        { "ml": "കൂടി", "tr": "koodi" },
+                        { "ml": "വേണം", "tr": "venam" }
+                    ],
+                    "extra": [
+                        { "ml": "ഇല്ല", "tr": "illa" },
+                        { "ml": "വെള്ളം", "tr": "vellam" }
+                    ]
                 }
             ]
         },

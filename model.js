@@ -64,6 +64,18 @@ const gameModel = {
         return accepted.some(answer => normalize(answer) === normalize(typed));
     },
 
+     // The tiles for a "build" line, mixed up with the decoys
+    getTileBank: function (line) {
+        return shuffle([...line.tiles, ...(line.extra || [])]);
+    },
+
+    // The rule for "build" lines: are the tiles in the right order?
+    checkBuilt: function (missionId, lineIndex, builtWords) {
+        const line = this.getMission(missionId).lines[lineIndex];
+        const correct = line.tiles.map(tile => tile.ml);
+        return builtWords.join(" ") === correct.join(" ");
+    },
+
     // What a new player starts with
     emptyProgress: function () {
         return {
@@ -92,7 +104,8 @@ const gameModel = {
         this.progress = this.emptyProgress();
         this.saveProgress();
     },
-        // Each line's correct reply is a word or phrase the player learns
+    
+    // Each line's correct reply is a word or phrase the player learns
     getMissionWords: function (mission) {
         return mission.lines.map(line => line.choices.find(choice => choice.correct));
     },
@@ -177,3 +190,12 @@ const gameModel = {
         return "locked";
     }
 };
+
+ // Mix up an array
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];   // swap the two items
+    }
+    return array;
+}

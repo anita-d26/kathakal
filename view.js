@@ -41,12 +41,14 @@ const gameView = {
         });
     },
 
-    // Switch between the 3 choices and the typing box
+    // Show the right reply area: "choose", "type" or "build"
     showReplyMode: function (mode) {
-        const typing = mode === "type";
-        document.querySelector("#choices").hidden = typing;
-        document.querySelector("#type-box").hidden = !typing;
-        document.querySelector("#reply-heading").textContent = typing ? "Type your reply" : "Choose your reply";
+        document.querySelector("#choices").hidden = mode !== "choose";
+        document.querySelector("#type-box").hidden = mode !== "type";
+        document.querySelector("#build-box").hidden = mode !== "build";
+
+        const headings = { choose: "Choose your reply", type: "Type your reply", build: "Build your reply" };
+        document.querySelector("#reply-heading").textContent = headings[mode];
     },
 
     // Show the typing box with the correct answer as the goal
@@ -65,6 +67,43 @@ const gameView = {
         input.classList.remove("is-correct", "is-wrong");
         input.classList.add(isCorrect ? "is-correct" : "is-wrong");
         if (isCorrect) input.disabled = true;
+    },
+
+    // bank: all tiles (shuffled). built: positions in the bank, in the order tapped.
+    renderTiles: function (bank, built) {
+        const row = document.querySelector("#built-row");
+        const bankArea = document.querySelector("#tile-bank");
+        row.className = "built-row";
+        row.innerHTML = "";
+        bankArea.innerHTML = "";
+
+        // Tapped tiles, in order
+        built.forEach(function (bankIndex, position) {
+            const tile = bank[bankIndex];
+            row.innerHTML += `
+                <button class="tile" data-built="${position}" aria-label="Remove ${tile.tr}">
+                    <span class="tile-ml" lang="ml">${tile.ml}</span>
+                    <span class="tile-tr">${tile.tr}</span>
+                </button>`;
+        });
+
+        // The bank: used tiles stay as gray gaps
+        bank.forEach(function (tile, index) {
+            const used = built.includes(index);
+            bankArea.innerHTML += `
+                <button class="tile ${used ? "is-used" : ""}" data-bank="${index}" ${used ? "disabled" : ""}>
+                    <span class="tile-ml" lang="ml">${tile.ml}</span>
+                    <span class="tile-tr">${tile.tr}</span>
+                </button>`;
+        });
+    },
+
+    renderBuildGoal: function (answer) {
+        document.querySelector("#build-goal").textContent = `"${answer.en}"`;
+    },
+
+    markBuilt: function (isCorrect) {
+        document.querySelector("#built-row").classList.add(isCorrect ? "is-correct" : "is-wrong");
     },
 
     // Highlight the reply the user picked

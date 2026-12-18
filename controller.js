@@ -75,6 +75,12 @@ const missionState = {
     mistakes: 0          // number of mistakes made in the current mission
 };
 
+// The current "build" line: the shuffled tiles and which ones were tapped
+const buildState = {
+    bank: [],
+    built: []      // bank positions, in the order the player tapped them
+};
+
 function startMission(id) {
     if (gameModel.missions.length === 0) return;   // data not loaded yet
     missionState.missionId = id;
@@ -89,13 +95,22 @@ function showCurrentLine() {
 
     gameView.hideResult();
     gameView.renderLine(mission, line);
+
     if (line.type === "type") {
         gameView.showReplyMode("type");
         gameView.renderTypeBox(line.answer);
+    } else if (line.type === "build") {
+        gameView.showReplyMode("build");
+        buildState.bank = gameModel.getTileBank(line);
+        buildState.built = [];
+        gameView.renderBuildGoal(line.answer);
+        gameView.renderTiles(buildState.bank, buildState.built);
     } else {
         gameView.showReplyMode("choose");
         gameView.renderChoices(line.choices);
-    }    gameView.updateProgress(missionState.lineIndex, mission.lines.length);
+    }
+
+    gameView.updateProgress(missionState.lineIndex, mission.lines.length);
     gameView.showFeedback("");
     missionState.selected = null;
 }
@@ -106,6 +121,21 @@ function handleChoiceClick(event) {
 
     missionState.selected = Number(button.dataset.index);
     gameView.showSelected(missionState.selected);
+    gameView.showFeedback("");
+}
+
+// Tap a bank tile to add it, or a built tile to send it back
+function handleTileClick(event) {
+    const tile = event.target.closest(".tile");
+    if (!tile || tile.disabled) return;
+
+    if (tile.dataset.bank !== undefined) {
+        buildState.built.push(Number(tile.dataset.bank));
+    } else if (tile.dataset.built !== undefined) {
+        buildState.built.splice(Number(tile.dataset.built), 1);
+    }
+
+    gameView.renderTiles(buildState.bank, buildState.built);
     gameView.showFeedback("");
 }
 
@@ -123,6 +153,15 @@ function handleCheckClick() {
         }
         isCorrect = gameModel.checkTyped(missionState.missionId, missionState.lineIndex, typed);
         gameView.markTyped(isCorrect);
+        reply = line.answer;
+    } else if (line.type === "build") {
+        if (buildState.built.length === 0) {
+            gameView.showFeedback("Tap the words to build your reply.");
+            return;
+        }
+        const words = buildState.built.map(index => buildState.bank[index].ml);
+        isCorrect = gameModel.checkBuilt(missionState.missionId, missionState.lineIndex, words);
+        gameView.markBuilt(isCorrect);
         reply = line.answer;
     } else {
         if (missionState.selected === null) {
@@ -143,10 +182,11 @@ function handleCheckClick() {
     } else {
         missionState.mistakes++;
         missionState.next = "retry";
-        const message = line.type === "type"
-            ? "Check your spelling, or tap Hint for a clue."
-            : "Read the line again and try another reply.";
-        gameView.showResult(false, "Not quite", message, "Try again");
+        const messages = {
+            type: "Check your spelling, or tap Hint for a clue.",
+            build: "Check the word order. Tap a word to send it back."
+        };
+        const message = messages[line.type] || "Read the line again and try another reply.";
     }
 }
 
@@ -197,8 +237,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#check-button").addEventListener("click", handleCheckClick);
     document.querySelector("#hint-button").addEventListener("click", handleHintClick);
     document.querySelector("#result-button").addEventListener("click", handleResultClick);
+    document.querySelector("#build-box").addEventListener("click", handleTileClick);
+    document.querySelector("#build-box").addEventListener("click", handleTileClick);
     document.querySelector("#type-input").addEventListener("keydown", function (event) {
-        if (event.key === "Enter") handleCheckClick();
+        if (event.key === "Enter") {
+            event.preventDefault();
+            handleCheckClick();
+        }
     });
 
     gameModel.loadProgress(); // Load saved progress or start new if there isn't any
