@@ -49,6 +49,7 @@ function refreshPages() {
         state: gameModel.getMissionState(mission.id),
         stars: gameModel.progress.stars[mission.id] || 0
     })));
+    showFlashcard();
 }
 
 // One listener for every data-target button
@@ -218,26 +219,40 @@ function handleHintClick() {
     gameView.showHint();
 }
 
+// ---------- Practice: flashcards ----------
+
+// Which card is showing, and whether it's flipped
+const deckState = { index: 0, flipped: false };
+
+function showFlashcard() {
+    const words = gameModel.progress.words;
+    if (deckState.index >= words.length) deckState.index = 0;
+    deckState.flipped = false;
+    gameView.renderFlashcard(words[deckState.index], deckState.index, words.length);
+}
+
+function handleFlashcardClick() {
+    deckState.flipped = !deckState.flipped;
+    gameView.flipCard(deckState.flipped);
+}
+
+// step is -1 (back) or 1 (forward). It wraps around at the ends.
+function handleDeckMove(step) {
+    const total = gameModel.progress.words.length;
+    deckState.index = (deckState.index + step + total) % total;
+    showFlashcard();
+}
 
 // ---------- Start ----------
 
 document.addEventListener("DOMContentLoaded", async function () {
-    // Any button with a data-target switches views (nav, Continue, map nodes, back buttons)
-    document.querySelectorAll("[data-target]").forEach(button => {
-        button.addEventListener("click", function () {
-            if (button.dataset.missionId) {
-                missionState.missionId = Number(button.dataset.missionId);
-            }
-            showView(button.dataset.target);
-        });
-    });
+    document.addEventListener("click", handleNavClick);  // One listener on the whole page for every data-target button,
 
     // Mission buttons
     document.querySelector("#choices").addEventListener("click", handleChoiceClick);
     document.querySelector("#check-button").addEventListener("click", handleCheckClick);
     document.querySelector("#hint-button").addEventListener("click", handleHintClick);
     document.querySelector("#result-button").addEventListener("click", handleResultClick);
-    document.querySelector("#build-box").addEventListener("click", handleTileClick);
     document.querySelector("#build-box").addEventListener("click", handleTileClick);
     document.querySelector("#type-input").addEventListener("keydown", function (event) {
         if (event.key === "Enter") {
@@ -246,6 +261,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
+    // Practice buttons
+    document.querySelector("#flashcard").addEventListener("click", handleFlashcardClick);
+    document.querySelector("#card-prev").addEventListener("click", () => handleDeckMove(-1));
+    document.querySelector("#card-next").addEventListener("click", () => handleDeckMove(1));
     gameModel.loadProgress(); // Load saved progress or start new if there isn't any
 
     // Load mission data

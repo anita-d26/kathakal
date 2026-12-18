@@ -153,12 +153,37 @@
                 <p class="small muted">Flashcards from your missions</p>
             </header>
 
-            <button class="flashcard">
-                <span class="starburst starburst-yellow" aria-hidden="true">Tap!</span>
-                <span class="big-word" lang="ml">നമസ്കാരം</span>
-                <span class="translit">namaskaaram</span>
-                <span class="small muted">Tap to see the meaning</span>
-            </button>
+            <!-- Shown until the player finishes a mission -->
+            <article id="deck-empty" class="card card-yellow">
+                <h2 class="card-title">Your deck is empty</h2>
+                <p class="small">Finish a mission and its words show up here as flashcards.</p>
+                <button class="button button-green" data-target="mission-map">Go to the map</button>
+            </article>
+
+            <div id="deck" hidden>
+                <!-- Tap to flip: Malayalam on the front, English on the back -->
+                <button id="flashcard" class="flashcard" aria-pressed="false">
+                    <span class="flashcard-inner">
+                        <span class="flashcard-face flashcard-front">
+                            <span class="starburst starburst-yellow" aria-hidden="true">Tap!</span>
+                            <span id="card-ml" class="big-word" lang="ml"></span>
+                            <span id="card-tr" class="translit"></span>
+                            <span class="small muted">Tap to see the meaning</span>
+                        </span>
+                        <span class="flashcard-face flashcard-back" aria-hidden="true">
+                            <span id="card-en" class="big-word"></span>
+                            <span id="card-back-ml" class="translit" lang="ml"></span>
+                            <span class="small muted">Tap to flip back</span>
+                        </span>
+                    </span>
+                </button>
+
+                <div class="deck-controls">
+                    <button id="card-prev" class="button button-white" aria-label="Previous card">←</button>
+                    <span id="card-count" class="deck-count">1 / 1</span>
+                    <button id="card-next" class="button button-white" aria-label="Next card">→</button>
+                </div>
+            </div>
 
             <article class="card card-dashed">
                 <p class="eyebrow">Coming next</p>

@@ -834,21 +834,71 @@ button.mission-node:active {
 
 
 /* ================== Practice ==================== */
+/* The card that flips. "perspective" gives the 3D depth. */
 .flashcard {
+    display: block;
+    width: 100%;
+    margin-top: var(--space-1);
+    padding: 0;
+    border: none;
+    background: none;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/* This is the part that actually rotates */
+.flashcard-inner {
     position: relative;
+    display: block;
+    min-height: 15rem;
+    transition: transform 0.5s ease-in-out;
+    transform-style: preserve-3d;
+}
+
+.flashcard.is-flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+/* Both faces sit in the same spot */
+.flashcard-face {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.3rem;
-    min-height: 15rem;
-    margin-top: var(--space-1);
     padding: var(--space-3);
     background-color: var(--color-surface);
     border: 3px solid var(--color-ink);
     border-radius: var(--radius);
     box-shadow: 5px 5px 0 var(--color-ink);
-    cursor: pointer;
+    backface-visibility: hidden;          /* hide the side facing away */
+    -webkit-backface-visibility: hidden;  /* for Safari */
+}
+
+/* The back starts turned around */
+.flashcard-back {
+    background-color: var(--color-yellow-tint);
+    transform: rotateY(180deg);
+}
+
+.deck-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+}
+
+.deck-count {
+    min-width: 4rem;
+    text-align: center;
+    font-weight: 900;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flashcard-inner { transition: none; }
 }
 
 

@@ -224,5 +224,35 @@ const gameView = {
             li.innerHTML = `${tag}${node}<p class="mission-name">${mission.title}</p>${stars}`;
             path.appendChild(li);
         });
-    }
+    },
+
+    // Show one card, or the "deck is empty" message if there are no words yet
+    renderFlashcard: function (word, index, total) {
+        const empty = document.querySelector("#deck-empty");
+        const deck = document.querySelector("#deck");
+
+        if (!word) {
+            empty.hidden = false;
+            deck.hidden = true;
+            return;
+        }
+        empty.hidden = true;
+        deck.hidden = false;
+
+        document.querySelector("#card-ml").textContent = word.ml;
+        document.querySelector("#card-tr").textContent = word.tr;
+        document.querySelector("#card-en").textContent = word.en;
+        document.querySelector("#card-back-ml").textContent = word.ml;
+        document.querySelector("#card-count").textContent = `${index + 1} / ${total}`;
+        this.flipCard(false);
+    },
+
+    // Turn the card over. Screen readers only hear the side that's showing.
+    flipCard: function (showBack) {
+        const card = document.querySelector("#flashcard");
+        card.classList.toggle("is-flipped", showBack);
+        card.setAttribute("aria-pressed", showBack);
+        document.querySelector(".flashcard-front").setAttribute("aria-hidden", showBack);
+        document.querySelector(".flashcard-back").setAttribute("aria-hidden", !showBack);
+    },
 };
