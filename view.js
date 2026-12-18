@@ -7,15 +7,21 @@ const gameView = {
     // English stays hidden until the player asks for a hint.
     renderLine: function (mission, line) {
         document.querySelector("#speaker-avatar").textContent = mission.avatar || "🙂";
+        document.querySelector("#panel-caption").textContent =
+            mission.id === "challenge" ? "Daily challenge" : `Mission ${mission.id} · ${mission.title}`;
 
-        const speech = document.querySelector("#speech");
-        speech.innerHTML = `
+        const hint = line.prompt.en + (line.answer ? ` · Your reply starts with "${line.answer.tr.slice(0, 3)}..."` : "");
+
+        // Challenge lines ask a question in English instead of a Malayalam line
+        const said = line.ask
+            ? `<p class="big-line">${line.ask}</p>`
+            : `<p class="big-line" lang="ml">${line.prompt.ml}</p>
+               <p class="translit">${line.prompt.tr}</p>`;
+
+        document.querySelector("#speech").innerHTML = `
             <p class="muted small">${mission.speaker}</p>
-            <p class="big-line" lang="ml">${line.prompt.ml}</p>
-            <p class="translit">${line.prompt.tr}</p>
-            <p id="prompt-english" class="muted" hidden>
-                ${line.prompt.en}${line.answer ? ` · Your reply starts with "${line.answer.tr.slice(0, 3)}..."` : ""}
-            </p>        
+            ${said}
+            <p id="prompt-english" class="muted" hidden>${hint}</p>
         `;
     },
 
@@ -164,6 +170,7 @@ const gameView = {
     hideResult: function () {
         document.querySelector("#result-sheet").hidden = true;
     },
+    
     // Show the home screen with streak, words learned, stars, and the Continue button
     renderHome: function (data) {
         document.querySelector("#home-streak").textContent = data.streak;
@@ -190,6 +197,23 @@ const gameView = {
 
         // Fill the mini bar: missions done out of missions playable
         document.querySelector("#continue-progress").style.width = (data.done / data.playable * 100) + "%";
+
+        // Challenge card
+        const challengeButton = document.querySelector("#challenge-button");
+        const status = document.querySelector("#challenge-status");
+        
+        if (data.words === 0) {
+            status.textContent = "Finish Mission 1 to unlock";
+            challengeButton.disabled = true;
+        } else if (data.challengeDone) {
+            status.textContent = "✓ Done for today. Play again for practice";
+            challengeButton.disabled = false;
+            challengeButton.textContent = "Play again";
+        } else {
+            status.textContent = "Keep your streak going";
+            challengeButton.disabled = false;
+            challengeButton.textContent = "Start challenge";
+        }
     },
 
     // Build the map. Each mission: { id, title, state, stars, icon }

@@ -58,8 +58,8 @@
                 <span class="starburst starburst-red" aria-hidden="true">2 min</span>
                 <p class="eyebrow">Today's challenge</p>
                 <h2 class="card-title">Review 5 words</h2>
-                <p class="small">Keep your streak going</p>
-                <button class="button button-green">Start challenge</button>
+                <p id="challenge-status" class="small">Keep your streak going</p>
+                <button id="challenge-button" class="button button-green" data-target="mission" data-mission-id="challenge">Start challenge</button>
             </article>
 
             <article class="card card-blue word-card">
@@ -100,7 +100,7 @@
 
             <!-- Comic panel: the character and their speech bubble -->
             <div class="comic-panel">
-                <p class="panel-caption">Mission 1 · Namaskaaram!</p>
+                <p id="panel-caption" class="panel-caption">Mission 1 · Namaskaaram!</p>
                 <div class="speech">
                     <span id="speaker-avatar" class="speaker-avatar" aria-hidden="true">🙂</span>
                     <!-- Filled by view.js -->

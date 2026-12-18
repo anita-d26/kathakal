@@ -40,7 +40,8 @@ function refreshPages() {
         stars: gameModel.getTotalStars(),
         done: gameModel.progress.completed.length,
         playable: gameModel.getPlayableMissions().length,
-        current: gameModel.getCurrentMission()
+        current: gameModel.getCurrentMission(),
+        challengeDone: gameModel.challengeDoneToday(),
     });
     gameView.renderMap(gameModel.missions.map(mission => ({
         id: mission.id,
@@ -59,7 +60,8 @@ function handleNavClick(event) {
 
     // Buttons that start a mission say which one
     if (button.dataset.missionId) {
-        missionState.missionId = Number(button.dataset.missionId);
+        const id = button.dataset.missionId;
+        missionState.missionId = id === "challenge" ? "challenge" : Number(id);
     }
     showView(button.dataset.target);
 }
@@ -84,6 +86,13 @@ const buildState = {
 
 function startMission(id) {
     if (gameModel.missions.length === 0) return;   // data not loaded yet
+    
+    // Make a fresh set of challenge questions every time
+    if (id === "challenge" && !gameModel.buildChallenge()) {
+        showView("home");
+        return;
+    }
+
     missionState.missionId = id;
     missionState.lineIndex = 0;
     missionState.mistakes = 0;
@@ -188,6 +197,7 @@ function handleCheckClick() {
             build: "Check the word order. Tap a word to send it back."
         };
         const message = messages[line.type] || "Read the line again and try another reply.";
+        gameView.showResult(false, "Not quite", message, "Try again");
     }
 }
 
@@ -204,14 +214,24 @@ function handleResultClick() {
     } else if (missionState.next === "finish") {
         gameView.updateProgress(mission.lines.length, mission.lines.length);
 
-        const earned = gameModel.completeMission(mission.id, missionState.mistakes);
-        const stars = "⭐".repeat(earned.stars);
-        missionState.next = "map";
-        gameView.showResult(true, `Mission complete! ${stars}`,
-            `You learned ${earned.newWords} new words`, "Back to the map");
-    } else if (missionState.next === "map") {
+        if (mission.id === "challenge") {
+            const firstToday = gameModel.completeChallenge();
+            const streak = gameModel.getStreak();
+            missionState.next = "home";
+            gameView.showResult(true, "Challenge complete! 🔥",
+                firstToday ? `+1 star. Your streak is ${streak} ${streak === 1 ? "day" : "days"}` : "Nice practice!",
+                "Back home");
+        } else {
+            const earned = gameModel.completeMission(mission.id, missionState.mistakes);
+            const stars = "⭐".repeat(earned.stars);
+            missionState.next = "mission-map";
+            gameView.showResult(true, `Mission complete! ${stars}`,
+                `You learned ${earned.newWords} new words`, "Back to the map");
+        }
+    } else {
+        // "home" or "mission-map": go to that page
         gameView.hideResult();
-        showView("mission-map");
+        showView(missionState.next);
     }
 }
 

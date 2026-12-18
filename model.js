@@ -28,6 +28,7 @@ function normalize(text) {
 const gameModel = {
     missions: [],
     progress: null,
+    challenge: null,
 
     // Load all missions from the JSON file
     loadMissions: async function () {
@@ -43,8 +44,9 @@ const gameModel = {
         this.missions = data.missions;
     },
 
-    // Find one mission by its id
+    // Find one mission by its id ("challenge" = daily challenge)
     getMission: function (id) {
+        if (id === "challenge") return this.challenge;
         return this.missions.find(mission => mission.id === id);
     },
 
@@ -167,7 +169,74 @@ const gameModel = {
 
     // Total stars earned across all missions
     getTotalStars: function () {
-        return Object.values(this.progress.stars).reduce((sum, n) => sum + n, 0);
+        const missionStars = Object.values(this.progress.stars).reduce((sum, n) => sum + n, 0);
+        return missionStars + this.progress.challengesDone;
+    },
+
+    // Every word or phrase in the game, used as wrong answers in the challenge
+    getAllWords: function () {
+        const all = [];
+        this.missions.forEach(mission => {
+            mission.lines.forEach(line => {
+                const words = line.choices ? line.choices : [line.answer];
+                words.forEach(word => {
+                    if (!all.some(known => known.ml === word.ml)) {
+                        all.push({ ml: word.ml, tr: word.tr, en: word.en });
+                    }
+                });
+            });
+        });
+        return all;
+    },
+
+    // Make a mini mission from up to 5 learned words.
+    // Questions take turns: choose, type, choose, type, choose.
+    buildChallenge: function () {
+        const picked = shuffle([...this.progress.words]).slice(0, 5);
+        if (picked.length === 0) return null;
+
+        const allWords = this.getAllWords();
+
+        const lines = picked.map((word, i) => {
+            const ask = `How do you say "${word.en}"?`;
+
+            if (i % 2 === 1) {
+                // Odd questions: type it
+                return { type: "type", ask: ask, prompt: { en: "Think back to your missions." }, answer: word, accept: [] };
+            }
+
+            // Even questions: choose from 3 (the answer plus 2 other words)
+            const wrong = shuffle(allWords.filter(other => other.ml !== word.ml)).slice(0, 2);
+            return {
+                ask: ask,
+                prompt: { en: `It starts with "${word.tr.slice(0, 3)}..."` },
+                choices: shuffle([
+                    { ...word, correct: true },
+                    { ...wrong[0], correct: false },
+                    { ...wrong[1], correct: false }
+                ])
+            };
+        });
+
+        this.challenge = { id: "challenge", title: "Daily challenge", speaker: "Kili", avatar: "🦜", lines: lines };
+        return this.challenge;
+    },
+
+    // Finishing the challenge counts once per day for stars and streak
+    completeChallenge: function () {
+        const today = dateKey(new Date());
+        const firstToday = this.progress.lastChallenge !== today;
+        if (firstToday) {
+            this.progress.challengesDone++;
+            this.progress.lastChallenge = today;
+        }
+        this.updateStreak();
+        this.saveProgress();
+        return firstToday;
+    },
+
+    challengeDoneToday: function () {
+        return this.progress.lastChallenge === dateKey(new Date());
     },
 
     // Missions that have lines written
