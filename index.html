@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700;800&family=Chilanka&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for the Progress page chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
 </head>
 
 <body>
@@ -200,14 +202,17 @@
             </header>
 
             <div class="stat-grid">
-                <div class="stat card-red"><p class="stat-number">🔥 0</p><p class="small">Day streak</p></div>
-                <div class="stat card-blue"><p class="stat-number">0</p><p class="small">Words learned</p></div>
-                <div class="stat card-green"><p class="stat-number">0</p><p class="small">Missions done</p></div>
-                <div class="stat card-yellow"><p class="stat-number">⭐ 0</p><p class="small">Stars</p></div>
+                <div class="stat card-red"><p id="stat-streak" class="stat-number">🔥 0</p><p class="small">Day streak</p></div>
+                <div class="stat card-blue"><p id="stat-words" class="stat-number">0</p><p class="small">Words learned</p></div>
+                <div class="stat card-green"><p id="stat-missions" class="stat-number">0</p><p class="small">Missions done</p></div>
+                <div class="stat card-yellow"><p id="stat-stars" class="stat-number">⭐ 0</p><p class="small">Stars</p></div>
             </div>
 
-            <h2 class="small-heading">Words learned this week</h2>
-            <div class="chart-placeholder">Chart coming soon</div>
+            <h2 class="small-heading">New words this week</h2>
+            <div class="chart-box">
+                <canvas id="words-chart" aria-hidden="true"></canvas>
+                <p id="chart-summary" class="visually-hidden"></p>
+            </div>
         </section>
 
     </main>

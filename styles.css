@@ -355,18 +355,6 @@ body.in-mission .app {
 .starburst-red    { background-color: var(--color-red); color: var(--color-on-dark); }
 .starburst-yellow { background-color: var(--color-yellow); color: var(--color-ink); }
 
-/* Gray placeholder boxes */
-.chart-placeholder {
-    display: grid;
-    place-items: center;
-    min-height: 9rem;
-    border: var(--outline);
-    border-style: dashed;
-    border-radius: var(--radius);
-    color: var(--color-muted);
-    font-weight: 800;
-}
-
 
 /* ================== Home: stat bar ==================== */
 .stat-bar {
@@ -919,6 +907,14 @@ button.mission-node:active {
 .stat-number {
     font-size: 1.8rem;
     font-weight: 900;
+}
+
+.chart-box {
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: var(--outline);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
 }
 
 

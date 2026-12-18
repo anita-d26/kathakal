@@ -21,8 +21,10 @@ function daysAgo(n) {
 function normalize(text) {
     return text
         .toLowerCase()
-        .replace(/[^a-z\u0D00-\u0D7F]/g, "")   // keep only a-z and Malayalam letters
-        .replace(/(.)\1+/g, "$1");             // "aa" becomes "a", "ll" becomes "l"
+        .replace(/[^a-z\u0D00-\u0D7F]/g, "")    // keep only a-z and Malayalam letters
+        .replace(/(.)\1+/g, "$1")               // "aa" becomes "a", "ll" becomes "l"
+        .replace(/h/g, "")                      // "kh", "ch", "th": the h is optional
+        .replace(/(.)\1+/g, "$1");              // double letters count as one
 }
 
 const gameModel = {
@@ -237,6 +239,19 @@ const gameModel = {
 
     challengeDoneToday: function () {
         return this.progress.lastChallenge === dateKey(new Date());
+    },
+
+    // New words for each of the last 7 days, oldest first, for the chart
+    getWeeklyWords: function () {
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+            const date = daysAgo(i);
+            days.push({
+                label: date.toLocaleDateString("en-US", { weekday: "short" }),   // "Mon", "Tue"...
+                count: this.progress.wordLog[dateKey(date)] || 0
+            });
+        }
+        return days;
     },
 
     // Missions that have lines written

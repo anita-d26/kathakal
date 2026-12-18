@@ -3,6 +3,8 @@
 // ============================================
 
 const gameView = {
+    chart: null,   // Chart.js chart
+
     // Show the character's line in the comic speech bubble.
     // English stays hidden until the player asks for a hint.
     renderLine: function (mission, line) {
@@ -278,5 +280,56 @@ const gameView = {
         card.setAttribute("aria-pressed", showBack);
         document.querySelector(".flashcard-front").setAttribute("aria-hidden", showBack);
         document.querySelector(".flashcard-back").setAttribute("aria-hidden", !showBack);
+    },
+
+    renderProgressPage: function (data) {
+        document.querySelector("#stat-streak").textContent = `🔥 ${data.streak}`;
+        document.querySelector("#stat-words").textContent = data.words;
+        document.querySelector("#stat-missions").textContent = `${data.done}/${data.playable}`;
+        document.querySelector("#stat-stars").textContent = `⭐ ${data.stars}`;
+        this.renderChart(data.weekly);
+    },
+
+    // Bar chart of new words per day
+    renderChart: function (weekly) {
+        const labels = weekly.map(day => day.label);
+        const counts = weekly.map(day => day.count);
+
+        // Text version for screen readers
+        document.querySelector("#chart-summary").textContent =
+            "New words per day: " + weekly.map(day => `${day.label} ${day.count}`).join(", ");
+
+        // If Chart.js didn't load, keep just the text version
+        if (typeof Chart === "undefined") return;
+
+        if (this.chart) {
+            this.chart.data.labels = labels;
+            this.chart.data.datasets[0].data = counts;
+            this.chart.update();
+            return;
+        }
+
+        // First time: make the chart
+        this.chart = new Chart(document.querySelector("#words-chart"), {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "New words",
+                    data: counts,
+                    backgroundColor: "#3BAF4F",   // Kili green
+                    borderColor: "#1B1B1B",       // comic outline
+                    borderWidth: 2,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
     },
 };

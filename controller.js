@@ -34,7 +34,7 @@ function showView(targetId) {
 
 // Get numbers from the Model and hand them to the View
 function refreshPages() {
-    gameView.renderHome({
+    const summary = {
         streak: gameModel.getStreak(),
         words: gameModel.progress.words.length,
         stars: gameModel.getTotalStars(),
@@ -42,7 +42,12 @@ function refreshPages() {
         playable: gameModel.getPlayableMissions().length,
         current: gameModel.getCurrentMission(),
         challengeDone: gameModel.challengeDoneToday(),
-    });
+        weekly: gameModel.getWeeklyWords()
+    };
+
+    gameView.renderHome(summary);
+    gameView.renderProgressPage(summary);
+
     gameView.renderMap(gameModel.missions.map(mission => ({
         id: mission.id,
         title: mission.title,
