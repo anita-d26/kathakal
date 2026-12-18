@@ -278,7 +278,8 @@ function handleMicClick() {
         const messages = {
             "not-allowed": "Microphone is blocked. Allow it in the address bar, or skip.",
             "no-speech": "I didn't hear anything. Tap the mic and try again.",
-            "network": "Speech needs the internet. Check your connection, or skip."
+            "network": "Speech needs the internet. Check your connection, or skip.",
+            "language-not-supported": "This browser can't recognize Malayalam yet. Try Chrome, or skip."
         };
         gameView.showSpeakStatus(messages[event.error] || "Something went wrong. Try again or skip.");
     };
