@@ -1,6 +1,6 @@
 # Kathakal
 
-**Kathakal** (കഥകൾ, Malayalam for "stories") is a browser game that teaches beginner Malayalam through short story missions set in everyday Kerala scenes.
+**Kathakal** (കഥകൾ, Malayalam for "stories") is a game that teaches beginner Malayalam through short story missions set in everyday Kerala scenes.
 
 Live site: https://anita-d26.github.io/kathakal/
 

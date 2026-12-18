@@ -16,6 +16,15 @@ function daysAgo(n) {
     return date;
 }
 
+// Make typed text easy to compare: lowercase, no spaces or punctuation,
+// and double letters count as one ("Sukhamaanu." and "sukhamanu" match)
+function normalize(text) {
+    return text
+        .toLowerCase()
+        .replace(/[^a-z\u0D00-\u0D7F]/g, "")   // keep only a-z and Malayalam letters
+        .replace(/(.)\1+/g, "$1");             // "aa" becomes "a", "ll" becomes "l"
+}
+
 const gameModel = {
     missions: [],
     progress: null,
@@ -46,6 +55,13 @@ const gameModel = {
         const choice = line.choices[choiceIndex];
 
         return choice.correct === true;
+    },
+
+    // The rule for "type" lines: does the typed text match the answer?
+    checkTyped: function (missionId, lineIndex, typed) {
+        const line = this.getMission(missionId).lines[lineIndex];
+        const accepted = [line.answer.tr, line.answer.ml, ...(line.accept || [])];
+        return accepted.some(answer => normalize(answer) === normalize(typed));
     },
 
     // What a new player starts with
@@ -81,6 +97,10 @@ const gameModel = {
         return mission.lines.map(line => line.choices.find(choice => choice.correct));
     },
 
+    getMissionWords: function (mission) {
+        return mission.lines.map(line => line.answer || line.choices.find(choice => choice.correct));
+    },
+
     // Called when a mission is finished. Returns what the player earned.
     completeMission: function (id, mistakes) {
         const mission = this.getMission(id);
@@ -104,7 +124,7 @@ const gameModel = {
             }
         });
 
-        // Log today's new words (for the chart later)
+        // Log today's new words
         const today = dateKey(new Date());
         this.progress.wordLog[today] = (this.progress.wordLog[today] || 0) + newWords;
 
@@ -118,7 +138,7 @@ const gameModel = {
         const today = dateKey(new Date());
         const yesterday = dateKey(daysAgo(1));
 
-        if (this.progress.lastPlayed === today) return;   // already counted today
+        if (this.progress.lastPlayed === today) return;
         this.progress.streak = this.progress.lastPlayed === yesterday ? this.progress.streak + 1 : 1;
         this.progress.lastPlayed = today;
     },
@@ -132,7 +152,28 @@ const gameModel = {
         return 0;
     },
 
+    // Total stars earned across all missions
     getTotalStars: function () {
         return Object.values(this.progress.stars).reduce((sum, n) => sum + n, 0);
+    },
+
+    // Missions that have lines written
+    getPlayableMissions: function () {
+        return this.missions.filter(mission => mission.lines.length > 0);
+    },
+
+    // The first playable mission the player hasn't finished yet
+    getCurrentMission: function () {
+        return this.getPlayableMissions().find(mission => !this.progress.completed.includes(mission.id));
+    },
+
+    // "done", "current" or "locked", for the map
+    getMissionState: function (id) {
+        if (this.progress.completed.includes(id)) return "done";
+
+        const current = this.getCurrentMission();
+        if (current && current.id === id) return "current";
+
+        return "locked";
     }
 };

@@ -26,9 +26,41 @@ function showView(targetId) {
     // Starting a mission from Home or the Map always begins at line 1
     if (targetId === "mission") {
         startMission(missionState.missionId);
+    } else {
+        refreshPages();
     }
-
     window.scrollTo(0, 0);
+}
+
+// Get numbers from the Model and hand them to the View
+function refreshPages() {
+    gameView.renderHome({
+        streak: gameModel.getStreak(),
+        words: gameModel.progress.words.length,
+        stars: gameModel.getTotalStars(),
+        done: gameModel.progress.completed.length,
+        playable: gameModel.getPlayableMissions().length,
+        current: gameModel.getCurrentMission()
+    });
+    gameView.renderMap(gameModel.missions.map(mission => ({
+        id: mission.id,
+        title: mission.title,
+        icon: mission.icon,
+        state: gameModel.getMissionState(mission.id),
+        stars: gameModel.progress.stars[mission.id] || 0
+    })));
+}
+
+// One listener for every data-target button
+function handleNavClick(event) {
+    const button = event.target.closest("[data-target]");
+    if (!button || button.disabled) return;
+
+    // Buttons that start a mission say which one
+    if (button.dataset.missionId) {
+        missionState.missionId = Number(button.dataset.missionId);
+    }
+    showView(button.dataset.target);
 }
 
 
@@ -57,8 +89,13 @@ function showCurrentLine() {
 
     gameView.hideResult();
     gameView.renderLine(mission, line);
-    gameView.renderChoices(line.choices);
-    gameView.updateProgress(missionState.lineIndex, mission.lines.length);
+    if (line.type === "type") {
+        gameView.showReplyMode("type");
+        gameView.renderTypeBox(line.answer);
+    } else {
+        gameView.showReplyMode("choose");
+        gameView.renderChoices(line.choices);
+    }    gameView.updateProgress(missionState.lineIndex, mission.lines.length);
     gameView.showFeedback("");
     missionState.selected = null;
 }
@@ -73,30 +110,44 @@ function handleChoiceClick(event) {
 }
 
 function handleCheckClick() {
-    if (missionState.selected === null) {
-        gameView.showFeedback("Choose a reply first.");
-        return;
-    }
-
     const mission = gameModel.getMission(missionState.missionId);
     const line = mission.lines[missionState.lineIndex];
-    const chosen = line.choices[missionState.selected];
-    const isCorrect = gameModel.checkAnswer(missionState.missionId, missionState.lineIndex, missionState.selected);
+    let isCorrect;
+    let reply;
 
-    gameView.markChoice(missionState.selected, isCorrect);
+    if (line.type === "type") {
+        const typed = document.querySelector("#type-input").value;
+        if (typed.trim() === "") {
+            gameView.showFeedback("Type a reply first.");
+            return;
+        }
+        isCorrect = gameModel.checkTyped(missionState.missionId, missionState.lineIndex, typed);
+        gameView.markTyped(isCorrect);
+        reply = line.answer;
+    } else {
+        if (missionState.selected === null) {
+            gameView.showFeedback("Choose a reply first.");
+            return;
+        }
+        isCorrect = gameModel.checkAnswer(missionState.missionId, missionState.lineIndex, missionState.selected);
+        gameView.markChoice(missionState.selected, isCorrect);
+        reply = line.choices[missionState.selected];
+        missionState.selected = null;
+    }
 
     if (isCorrect) {
         const isLastLine = missionState.lineIndex === mission.lines.length - 1;
         missionState.next = isLastLine ? "finish" : "next";
-        gameView.showResult(true, "നന്നായി! Well done!", `"${chosen.tr}" means "${chosen.en}"`,
-            isLastLine ? "Finish mission" : "Continue");
+        gameView.showResult(true, "നന്നായി! Well done!", `"${reply.tr}" means "${reply.en}"`,
+            isLastLine ? "Finish" : "Continue");
     } else {
         missionState.mistakes++;
         missionState.next = "retry";
-        gameView.showResult(false, "Not quite", "Read the line again and try another reply.", "Try again");
+        const message = line.type === "type"
+            ? "Check your spelling, or tap Hint for a clue."
+            : "Read the line again and try another reply.";
+        gameView.showResult(false, "Not quite", message, "Try again");
     }
-
-    missionState.selected = null;   // a second click can't count twice
 }
 
 // The button on the result sheet
@@ -105,6 +156,7 @@ function handleResultClick() {
 
     if (missionState.next === "retry") {
         gameView.hideResult();
+        document.querySelector("#type-input").focus();
     } else if (missionState.next === "next") {
         missionState.lineIndex++;
         showCurrentLine();
@@ -133,6 +185,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     // Any button with a data-target switches views (nav, Continue, map nodes, back buttons)
     document.querySelectorAll("[data-target]").forEach(button => {
         button.addEventListener("click", function () {
+            if (button.dataset.missionId) {
+                missionState.missionId = Number(button.dataset.missionId);
+            }
             showView(button.dataset.target);
         });
     });
@@ -142,12 +197,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#check-button").addEventListener("click", handleCheckClick);
     document.querySelector("#hint-button").addEventListener("click", handleHintClick);
     document.querySelector("#result-button").addEventListener("click", handleResultClick);
+    document.querySelector("#type-input").addEventListener("keydown", function (event) {
+        if (event.key === "Enter") handleCheckClick();
+    });
 
     gameModel.loadProgress(); // Load saved progress or start new if there isn't any
 
     // Load mission data
     try {
         await gameModel.loadMissions();
+        refreshPages();
     } catch (error) {
         console.error(error);
         gameView.showFeedback("Missions could not be loaded.");

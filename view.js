@@ -13,7 +13,9 @@ const gameView = {
             <p class="muted small">${mission.speaker}</p>
             <p class="big-line" lang="ml">${line.prompt.ml}</p>
             <p class="translit">${line.prompt.tr}</p>
-            <p id="prompt-english" class="muted" hidden>${line.prompt.en}</p>
+            <p id="prompt-english" class="muted" hidden>
+                ${line.prompt.en}${line.answer ? ` · Your reply starts with "${line.answer.tr.slice(0, 3)}..."` : ""}
+            </p>        
         `;
     },
 
@@ -37,6 +39,32 @@ const gameView = {
             li.appendChild(button);
             list.appendChild(li);
         });
+    },
+
+    // Switch between the 3 choices and the typing box
+    showReplyMode: function (mode) {
+        const typing = mode === "type";
+        document.querySelector("#choices").hidden = typing;
+        document.querySelector("#type-box").hidden = !typing;
+        document.querySelector("#reply-heading").textContent = typing ? "Type your reply" : "Choose your reply";
+    },
+
+    // Show the typing box with the correct answer as the goal
+    renderTypeBox: function (answer) {
+        document.querySelector("#type-goal").textContent = `"${answer.en}"`;
+        const input = document.querySelector("#type-input");
+        input.value = "";
+        input.className = "type-input";
+        input.disabled = false;
+        input.focus();
+    },
+
+    // Color the typing box green or red after checking
+    markTyped: function (isCorrect) {
+        const input = document.querySelector("#type-input");
+        input.classList.remove("is-correct", "is-wrong");
+        input.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        if (isCorrect) input.disabled = true;
     },
 
     // Highlight the reply the user picked
@@ -96,5 +124,66 @@ const gameView = {
 
     hideResult: function () {
         document.querySelector("#result-sheet").hidden = true;
+    },
+    // Show the home screen with streak, words learned, stars, and the Continue button
+    renderHome: function (data) {
+        document.querySelector("#home-streak").textContent = data.streak;
+        document.querySelector("#home-words").textContent = data.words;
+        document.querySelector("#home-stars").textContent = data.stars;
+
+        const button = document.querySelector("#continue-button");
+
+        if (data.current) {
+            document.querySelector("#continue-eyebrow").textContent = `Continue · Mission ${data.current.id}`;
+            document.querySelector("#continue-title").textContent = data.current.title;
+            document.querySelector("#continue-goal").textContent = data.current.goal;
+            button.textContent = data.done === 0 ? "Start" : "Continue";
+            button.dataset.target = "mission";
+            button.dataset.missionId = data.current.id;
+        } else {
+            // Every mission is finished
+            document.querySelector("#continue-eyebrow").textContent = "All missions done!";
+            document.querySelector("#continue-title").textContent = "More stories coming soon";
+            document.querySelector("#continue-goal").textContent = "Replay any mission to earn more stars";
+            button.textContent = "Map";
+            button.dataset.target = "mission-map";
+        }
+
+        // Fill the mini bar: missions done out of missions playable
+        document.querySelector("#continue-progress").style.width = (data.done / data.playable * 100) + "%";
+    },
+
+    // Build the map. Each mission: { id, title, state, stars, icon }
+    renderMap: function (missions) {
+        const path = document.querySelector("#mission-path");
+        path.innerHTML = "";
+
+        missions.forEach(function (mission) {
+            const li = document.createElement("li");
+            li.className = `mission-item state-${mission.state}`;
+
+            // Locked missions are a plain icon. Done and current ones are buttons.
+            let node;
+            if (mission.state === "locked") {
+                node = `<span class="mission-node" aria-hidden="true">${mission.icon || "🔒"}</span>`;
+            } else {
+                const label = mission.state === "done"
+                    ? `Mission ${mission.id}: ${mission.title}. Done, ${mission.stars} of 3 stars. Play again`
+                    : `Mission ${mission.id}: ${mission.title}. Up next`;
+                const symbol = mission.state === "done" ? "✓" : "▶";
+                node = `<button class="mission-node" data-target="mission" data-mission-id="${mission.id}"
+                            aria-label="${label}">${symbol}</button>`;
+            }
+
+            const tag = mission.state === "current" ? `<span class="start-tag" aria-hidden="true">START</span>` : "";
+
+            // Filled stars, then gray ones for the stars not earned yet
+            const stars = mission.state === "done"
+                ? `<p class="mission-stars" aria-hidden="true">${"★".repeat(mission.stars)}<span class="star-empty">${"★".repeat(3 - mission.stars)}</span></p>`
+                : "";
+
+            li.innerHTML = `${tag}${node}<p class="mission-name">${mission.title}</p>${stars}`;
+            path.appendChild(li);
+        });
     }
 };

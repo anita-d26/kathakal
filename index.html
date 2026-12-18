@@ -11,7 +11,7 @@
 </head>
 
 <body>
-    <!-- Kili the parrot mascot: drawn once here, reused anywhere with <use href="#kili"> -->
+    <!-- Kili the parrot mascot: drawn here, reused anywhere with <use href="#kili"> -->
     <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
         <symbol id="kili" viewBox="0 0 64 64">
             <path d="M22 52 L13 62 L28 57 Z" fill="#1F7A35" stroke="#1B1B1B" stroke-width="2.5" stroke-linejoin="round"/>
@@ -37,21 +37,21 @@
                 </div>
             </header>
 
-            <!-- Stat bar (real numbers come from localStorage in the next step) -->
+            <!-- Stats bar: streak, words learned, stars -->
             <ul class="stat-bar" aria-label="Your stats">
-                <li class="stat-chip chip-red"><span aria-hidden="true">🔥</span> <strong>0</strong> day streak</li>
-                <li class="stat-chip chip-blue"><span aria-hidden="true">📖</span> <strong>0</strong> words</li>
-                <li class="stat-chip chip-yellow"><span aria-hidden="true">⭐</span> <strong>0</strong> stars</li>
+                <li class="stat-chip chip-red"><span aria-hidden="true">🔥</span> <strong id="home-streak">0</strong> day streak</li>
+                <li class="stat-chip chip-blue"><span aria-hidden="true">📖</span> <strong id="home-words">0</strong> words</li>
+                <li class="stat-chip chip-yellow"><span aria-hidden="true">⭐</span> <strong id="home-stars">0</strong> stars</li>
             </ul>
 
             <article class="card card-green continue-card">
                 <div class="card-body">
-                    <p class="eyebrow">Continue · Mission 1</p>
-                    <h2 class="card-title">Namaskaaram!</h2>
-                    <p class="small">Greet your neighbor auntie</p>
-                    <div class="mini-progress" aria-hidden="true"><span style="width: 0%"></span></div>
+                    <p id="continue-eyebrow" class="eyebrow">Continue · Mission 1</p>
+                    <h2 id="continue-title" class="card-title">Namaskaaram!</h2>
+                    <p id="continue-goal" class="small">Greet your neighbor auntie</p>
+                    <div class="mini-progress" aria-hidden="true"><span id="continue-progress"></span></div>
                 </div>
-                <button class="button button-yellow" data-target="mission">Continue</button>
+                <button id="continue-button" class="button button-yellow" data-target="mission" data-mission-id="1">Start</button>
             </article>
 
             <article class="card card-yellow challenge-card">
@@ -82,33 +82,8 @@
                 <p class="unit-title">Everyday Kerala</p>
             </div>
 
-            <ol class="mission-path">
-                <li class="mission-item state-current">
-                    <span class="start-tag" aria-hidden="true">START</span>
-                    <button class="mission-node" data-target="mission" aria-label="Mission 1: Namaskaaram! Up next">▶</button>
-                    <p class="mission-name">Namaskaaram!</p>
-                </li>
-                <li class="mission-item state-locked">
-                    <span class="mission-node" aria-hidden="true">🔒</span>
-                    <p class="mission-name">Meeting the family</p>
-                </li>
-                <li class="mission-item state-locked">
-                    <span class="mission-node" aria-hidden="true">🔒</span>
-                    <p class="mission-name">Chai at the Thattukada</p>
-                </li>
-                <li class="mission-item state-locked">
-                    <span class="mission-node" aria-hidden="true">🔒</span>
-                    <p class="mission-name">Catching the KSRTC bus</p>
-                </li>
-                <li class="mission-item state-locked">
-                    <span class="mission-node" aria-hidden="true">🔒</span>
-                    <p class="mission-name">At the fish market</p>
-                </li>
-                <li class="mission-item state-locked">
-                    <span class="mission-node chest" aria-hidden="true">🎁</span>
-                    <p class="mission-name">Onam sadya</p>
-                </li>
-            </ol>
+            <!-- Filled by view.js from missions.json and saved progress -->
+            <ol id="mission-path" class="mission-path"></ol>
         </section>
 
         <!-- ================== Mission (gameplay) ================== -->
@@ -133,9 +108,17 @@
                 </div>
             </div>
 
-            <h2 class="small-heading">Choose your reply</h2>
+            <h2 id="reply-heading" class="small-heading">Choose your reply</h2>
             <ul id="choices" class="choices"></ul>
 
+            <!-- Shown instead of the choices on "type" lines -->
+            <div id="type-box" class="type-box" hidden>
+                <p class="type-goal">Say: <strong id="type-goal"></strong></p>
+                <label for="type-input" class="small muted">Type it in English letters (or Malayalam)</label>
+                <input id="type-input" class="type-input" type="text"
+                       autocomplete="off" autocapitalize="off" spellcheck="false">
+            </div>
+            
             <p id="feedback" class="feedback" aria-live="polite"></p>
 
             <div class="mission-actions">
@@ -143,7 +126,7 @@
                 <button id="check-button" class="button button-green grow">Check</button>
             </div>
 
-            <!-- Result sheet: slides up after Check, Duolingo style -->
+            <!-- Result sheet: slides up after Check -->
             <div id="result-sheet" class="result-sheet" role="status" aria-live="polite" hidden>
                 <div class="result-inner">
                     <svg class="mascot mascot-small" aria-hidden="true"><use href="#kili"/></svg>

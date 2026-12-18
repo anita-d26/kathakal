@@ -51,6 +51,9 @@
 * {
     box-sizing: border-box;
 }
+[hidden] {
+    display: none !important;
+}
 
 body {
     margin: 0;
@@ -457,6 +460,18 @@ button.mission-node:active {
     line-height: 1.25;
 }
 
+.mission-stars {
+    color: #E0A400;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    -webkit-text-stroke: 0.6px var(--color-ink);
+}
+
+.star-empty {
+    color: var(--color-gray);
+}
+
 .state-locked .mission-name {
     color: var(--color-muted);
 }
@@ -716,6 +731,35 @@ button.mission-node:active {
     .result-sheet { animation: none; }
     .button, .choice { transition: none; }
 }
+
+/* "Type it" lines */
+.type-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.type-goal {
+    font-size: 1.1rem;
+}
+
+.type-input {
+    min-height: var(--touch-target);
+    padding: 0.6rem 1rem;
+    border: var(--outline);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
+    font: inherit;
+    font-size: 1.2rem;
+}
+
+.type-input:focus {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+}
+
+.type-input.is-correct { background-color: var(--color-green-tint); border-color: var(--color-green); }
+.type-input.is-wrong   { background-color: var(--color-red-tint);   border-color: var(--color-red); }
 
 
 /* ================== Practice ==================== */

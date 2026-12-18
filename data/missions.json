@@ -30,6 +30,12 @@
                         { "ml": "നന്ദി", "tr": "nandi", "en": "Thank you", "correct": false },
                         { "ml": "എന്റെ പേര് മീര", "tr": "ente peru Meera", "en": "My name is Meera", "correct": true }
                     ]
+                },
+                {
+                    "type": "type",
+                    "prompt": { "ml": "പോട്ടെ, പിന്നെ കാണാം!", "tr": "potte, pinne kaanaam!", "en": "Okay, see you later!" },
+                    "answer": { "ml": "നന്ദി!", "tr": "nandi!", "en": "Thank you!" },
+                    "accept": ["nanni"]
                 }
             ]
         },
@@ -63,6 +69,12 @@
                         { "ml": "വെള്ളം", "tr": "vellam", "en": "Water", "correct": false },
                         { "ml": "ഇല്ല, ചേച്ചി ഉണ്ട്", "tr": "illa, chechi undu", "en": "No, I have an older sister", "correct": true }
                     ]
+                },
+                {
+                    "type": "type",
+                    "prompt": { "ml": "സുഖമാണോ മോളേ?", "tr": "sukhamaano mole?", "en": "Are you doing well, dear?" },
+                    "answer": { "ml": "സുഖമാണ്", "tr": "sukhamaanu", "en": "I'm doing well" },
+                    "accept": []
                 }
             ]
         },
@@ -96,6 +108,12 @@
                         { "ml": "ഇല്ല, ചേച്ചി ഉണ്ട്", "tr": "illa, chechi undu", "en": "No, I have an older sister", "correct": false },
                         { "ml": "ഇതാ, നന്ദി!", "tr": "ithaa, nandi!", "en": "Here you go, thanks!", "correct": true }
                     ]
+                },
+                {
+                    "type": "type",
+                    "prompt": { "ml": "വേറെ എന്തെങ്കിലും?", "tr": "vere enthenkilum?", "en": "Anything else?" },
+                    "answer": { "ml": "വെള്ളം", "tr": "vellam", "en": "Water" },
+                    "accept": []
                 }
             ]
         },
