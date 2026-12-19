@@ -23,8 +23,7 @@ function normalize(text) {
         .toLowerCase()
         .replace(/[^a-z\u0D00-\u0D7F]/g, "")    // keep only a-z and Malayalam letters
         .replace(/(.)\1+/g, "$1")               // "aa" becomes "a", "ll" becomes "l"
-        .replace(/h/g, "")                      // "kh", "ch", "th": the h is optional
-        .replace(/(.)\1+/g, "$1");              // double letters count as one
+        .replace(/h/g, "")                      // "kh", "ch", "th": h is optional
 }
 
 const gameModel = {
