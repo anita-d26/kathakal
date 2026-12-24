@@ -1093,6 +1093,52 @@ button.mission-node:active {
     color: var(--color-on-dark);
 }
 
+/* ================== Onboarding steps ==================== */
+.step-question {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.onboard-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding-top: var(--space-4);
+    text-align: center;
+}
+
+.mascot-big {
+    width: 8rem;
+    height: 8rem;
+}
+
+.step-nav {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.step-count {
+    text-align: center;
+}
+
+/* First-time walkthrough: center each step on the screen */
+body.onboarding #profile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;   /* phones: the screen height without the browser bars */
+}
+
+/* Let the name box fill the width like the answer cards */
+.onboard-step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
 /* ================== Profile ==================== */
 .profile-button {
     margin-left: auto;

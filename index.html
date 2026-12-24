@@ -214,7 +214,7 @@
                 <div class="partner-row">
                     <button class="button button-white" data-target="chat" data-chat-with="amma">👩🏽 Amma</button>
                     <button class="button button-white" data-target="chat" data-chat-with="auntie">📞 Auntie</button>
-                    <button class="button button-white" data-target="chat" data-chat-with="chettan">🧔🏽 Chettan</button>
+                    <button class="button button-white" data-target="chat" data-chat-with="uncle">🧔🏽 Uncle</button>
                 </div>
             </article>
 
@@ -222,7 +222,7 @@
                 <h2 class="card-title">Tell a story</h2>
                 <p class="small">Read it in English, then tell it all in Malayalam.</p>
                 <div class="partner-row">
-                    <button class="button button-white" data-target="story" data-story-id="chai">☕ Chai with Chettan</button>
+                    <button class="button button-white" data-target="story" data-story-id="chai">☕ Chai with Uncle</button>
                     <button class="button button-white" data-target="story" data-story-id="amma">📞 Calling Amma</button>
                 </div>
             </article>
@@ -307,29 +307,49 @@
                 </div>
             </header>
 
-            <form id="profile-form" class="profile-form">
-                <label for="profile-name" class="small-heading">What should we call you?</label>
-                <input id="profile-name" class="type-input" type="text" autocomplete="given-name" maxlength="30">
+                        <form id="profile-form" class="profile-form" novalidate>
+                <!-- Step 0: welcome (first time only) -->
+                <div class="onboard-step onboard-welcome" data-step="0">
+                    <svg class="mascot mascot-big" aria-hidden="true"><use href="#kili"/></svg>
+                    <p class="logo" lang="ml">കഥകൾ</p>
+                    <h2 class="page-title">Welcome to Kathakal!</h2>
+                    <p>Learn Malayalam through stories, one conversation at a time.</p>
+                </div>
+
+                <div class="onboard-step" data-step="1">
+                    <label for="profile-name" class="step-question">What should we call you?</label>
+                    <input id="profile-name" class="type-input" type="text" autocomplete="given-name" maxlength="30">
+                </div>
 
                 <!-- Filled by view.js from LEVELS -->
-                <fieldset class="level-group">
-                    <legend class="small-heading">How much Malayalam do you speak and understand?</legend>
+                <fieldset class="onboard-step level-group" data-step="2">
+                    <legend class="step-question">How much Malayalam do you speak and understand?</legend>
                     <div id="speak-options" class="level-options"></div>
                 </fieldset>
 
-                <fieldset class="level-group">
-                    <legend class="small-heading">How about reading and writing?</legend>
+                <fieldset class="onboard-step level-group" data-step="3">
+                    <legend class="step-question">How about reading and writing?</legend>
                     <div id="read-options" class="level-options"></div>
                 </fieldset>
 
-                <fieldset class="level-group">
-                    <legend class="small-heading">What do you want Malayalam for?</legend>
+                <fieldset class="onboard-step level-group" data-step="4">
+                    <legend class="step-question">What do you want Malayalam for?</legend>
                     <p class="small muted">Pick as many as you like.</p>
                     <div id="goal-options" class="level-options"></div>
                 </fieldset>
 
-                <button id="profile-save" class="button button-green" type="submit">Start learning</button>
+                <p id="profile-error" class="feedback" aria-live="polite"></p>
+
+                <!-- First time: Back and Next. Editing later: just Save. -->
+                <div class="step-nav">
+                    <button type="button" id="step-back" class="button button-white">Back</button>
+                    <button type="button" id="step-next" class="button button-green grow">Get started</button>
+                </div>
+                <p id="step-count" class="small muted step-count"></p>
+
+                <button id="profile-save" class="button button-green" type="submit">Save</button>
             </form>
+
         </section>
 
     </main>

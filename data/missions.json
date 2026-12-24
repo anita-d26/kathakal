@@ -63,7 +63,7 @@
                     ]
                 },
                 {
-                    "prompt": { "ml": "ചേട്ടൻ ഉണ്ടോ?", "tr": "chettan undo?", "en": "Do you have an older brother?" },
+                    "prompt": { "ml": "അങ്കിൾ ഉണ്ടോ?", "tr": "uncle undo?", "en": "Do you have an older brother?" },
                     "choices": [
                         { "ml": "ഇത് എന്റെ അമ്മ", "tr": "ithu ente amma", "en": "This is my mother", "correct": false },
                         { "ml": "വെള്ളം", "tr": "vellam", "en": "Water", "correct": false },
@@ -97,7 +97,7 @@
             "id": 3,
             "title": "Chai at the Thattukada",
             "goal": "Order tea at a roadside stall",
-            "speaker": "Tea stall chettan",
+            "speaker": "Tea stall uncle",
             "avatar": "🧔🏽",
             "lines": [
                 {
@@ -161,8 +161,8 @@
     "stories": [
         {
             "id": "chai",
-            "title": "Chai with Chettan",
-            "text": "I went to the tea shop. Chettan gave me tea. The tea was very good.",
+            "title": "Chai with Uncle",
+            "text": "I went to the tea shop. Uncle gave me tea. The tea was very good.",
             "words": [
                 { "ml": "ചായക്കട", "tr": "chaayakkada", "en": "tea shop" },
                 { "ml": "തന്നു", "tr": "thannu", "en": "gave (to me)" },

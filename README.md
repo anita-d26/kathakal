@@ -2,7 +2,7 @@
 
 Kathakal (കഥകൾ, Malayalam for "stories") is a game that teaches beginner Malayalam through short story missions set in everyday Kerala scenes.
 
-**Live site:** https://anita-d26.github.io/kathakal/
+**Live site:** https://kathakal-eight.vercel.app
 
 ## Why I'm building this
 
@@ -10,7 +10,7 @@ Most language-learning apps don't offer Malayalam. Many people from Kerala livin
 
 ## Features
 
-- **Story missions:** short conversations with characters like a neighbor auntie, Ammachi and a tea stall chettan. Every line shows Malayalam script, transliteration and (with a hint) English.
+- **Story missions:** short conversations with characters like a neighbor auntie, Ammachi and a tea stall uncle. Every line shows Malayalam script, transliteration and (with a hint) English.
 - **Four kinds of exercises:**
   - **Choose** the right reply from three options
   - **Type** the reply in English letters or Malayalam. Spelling is forgiving, since there's no single standard way to write Malayalam in English letters.
@@ -43,6 +43,10 @@ Most language-learning apps don't offer Malayalam. Many people from Kerala livin
 ## Running it locally
 
 Because the game loads mission data from a JSON file, open it with a local server (for example, VS Code Live Server) instead of double-clicking `index.html`. Use Chrome to try the speaking exercises.
+
+## Thanks
+
+Thanks to my family for checking the Malayalam <3
 
 ## Author
 

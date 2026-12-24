@@ -21,10 +21,17 @@ function showView(targetId) {
     }
 
     // Hide the nav during a mission so players can focus
-    document.body.classList.toggle("in-mission", targetId === "mission", "chat", "story").includes(targetId);
+    document.body.classList.toggle("in-mission", ["mission", "chat", "story"].includes(targetId));
 
     // Keep the nav hidden until the first profile is saved
     document.body.classList.toggle("onboarding", !gameModel.hasProfile());
+
+    if (targetId === "profile") {
+        profileState.isWizard = !gameModel.hasProfile();
+        profileState.step = 0;
+        gameView.renderProfileForm(LEVELS, gameModel.profile, profileState.isWizard);
+        gameView.showProfileStep(profileState.step, profileState.isWizard);
+    }
 
     if (targetId === "mission") {
         startMission(missionState.missionId);
@@ -444,12 +451,56 @@ function handleDeckMove(step) {
     showFlashcard();
 }
 
+// ---------- Profile and onboarding ----------
+
+const profileState = { step: 0, isWizard: false };
+const LAST_STEP = 4;
+
+// Gives back an error message, or "" if this step is answered
+function checkProfileStep(form, step) {
+    if (step === 2 && !form.elements.speak.value) return "Pick the one that fits best.";
+    if (step === 3 && !form.elements.read.value) return "Pick the one that fits best.";
+    return "";
+}
+
+function handleStepNext() {
+    const form = document.querySelector("#profile-form");
+    const error = checkProfileStep(form, profileState.step);
+    if (error) {
+        gameView.showProfileError(error);
+        return;
+    }
+    if (profileState.step === LAST_STEP) {
+        form.requestSubmit();   // runs handleProfileSubmit, like pressing a submit button
+        return;
+    }
+    profileState.step++;
+    gameView.showProfileStep(profileState.step, true);
+}
+
+function handleStepBack() {
+    profileState.step--;
+    gameView.showProfileStep(profileState.step, true);
+}
+
 // ---------- Profile ----------
 
 function handleProfileSubmit(event) {
     event.preventDefault();   // a form submit would reload the page by default
 
     const form = event.target;
+
+    // Pressing Enter in the name box submits the form. Mid-walkthrough, treat that as Next.
+    if (profileState.isWizard && profileState.step < LAST_STEP) {
+        handleStepNext();
+        return;
+    }
+    const error = checkProfileStep(form, 2) || checkProfileStep(form, 3);
+    if (error) {
+        gameView.showProfileError(error);
+        return;
+    }
+
     gameModel.saveProfile({
         name: form.elements["profile-name"].value.trim(),
         speak: form.elements.speak.value,   // the value of the checked radio in the "speak" group
@@ -476,6 +527,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#build-box").addEventListener("click", handleTileClick);
     document.querySelector("#profile-form").addEventListener("submit", handleProfileSubmit);
     document.querySelector("#chat-form").addEventListener("submit", handleChatSubmit);
+    document.querySelector("#step-next").addEventListener("click", handleStepNext);
+    document.querySelector("#step-back").addEventListener("click", handleStepBack);
     document.querySelector("#chat-mic").addEventListener("click", handleChatMic);
     document.querySelector("#story-form").addEventListener("submit", handleStorySubmit);
     document.querySelector("#story-mic").addEventListener("click", handleStoryMic);

@@ -5,7 +5,7 @@
 const CHARACTERS = {
     amma: "Amma, the player's mom in Kerala. Warm, and always worried about whether they've eaten.",
     auntie: "a chatty auntie calling from Kerala. Asks nosy but loving questions.",
-    chettan: "the tea stall chettan. Friendly, jokes a little, talks about tea and snacks."
+    uncle: "the tea stall uncle. Friendly, jokes a little, talks about tea and snacks."
 };
 
 const CHAT_SHAPE = `{"reply":{"ml":"...","tr":"...","en":"..."},"correction":null}

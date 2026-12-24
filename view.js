@@ -312,10 +312,9 @@ const gameView = {
             area.innerHTML = "";
             levels[group].forEach((level, i) => {
                 const checked = profile && profile[group] === level.id ? "checked" : "";
-                const required = i === 0 ? "required" : "";   // one "required" makes the whole group required
                 area.innerHTML += `
                     <label class="level-option">
-                        <input type="radio" name="${group}" value="${level.id}" ${checked} ${required}>
+                        <input type="radio" name="${group}" value="${level.id}" ${checked}>
                         <span>${level.label}${level.hint ? `<span class="level-hint">${level.hint}</span>` : ""}</span>
                     </label>`;
             });
@@ -332,6 +331,35 @@ const gameView = {
                     <span>${goal.label}</span>
                 </label>`;
         });
+    },
+
+    // First time: show one step. Editing: show every step except the welcome.
+    showProfileStep: function (step, isWizard) {
+        const steps = document.querySelectorAll("#profile-form .onboard-step");
+        const lastStep = steps.length - 1;
+
+        steps.forEach(el => {
+            const n = Number(el.dataset.step);
+            el.hidden = isWizard ? n !== step : n === 0;
+        });
+
+        document.querySelector("#profile .home-header").hidden = isWizard;   // the welcome step has its own
+        document.querySelector(".step-nav").hidden = !isWizard;
+        document.querySelector("#profile-save").hidden = isWizard;
+        document.querySelector("#step-back").hidden = step === 0;
+        document.querySelector("#step-count").hidden = !isWizard || step === 0;
+        document.querySelector("#step-count").textContent = `${step} of ${lastStep}`;
+        document.querySelector("#step-next").textContent =
+            step === 0 ? "Get started" : step === lastStep ? "Start learning" : "Next";
+        this.showProfileError("");
+
+        // Move focus to the new question, so keyboard and screen reader users start there
+        const firstInput = document.querySelector(`.onboard-step[data-step="${step}"] input`);
+        if (isWizard && firstInput) firstInput.focus();
+    },
+
+    showProfileError: function (message) {
+        document.querySelector("#profile-error").textContent = message;
     },
 
     renderGreeting: function (name) {
