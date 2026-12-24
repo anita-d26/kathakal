@@ -71,6 +71,7 @@ export default async function handler(req, res) {
         );
 
         if (!response.ok) {
+            console.error("Gemini said:", response.status, await response.text());
             const busy = response.status === 429;
             return res.status(busy ? 429 : 502).json({
                 error: busy ? "Too many tries. Wait a minute." : "The AI didn't answer. Try again."
