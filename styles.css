@@ -968,6 +968,69 @@ button.mission-node:active {
     box-shadow: var(--lift);
 }
 
+/* ================== Profile ==================== */
+.profile-button {
+    margin-left: auto;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.level-group {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.level-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
+}
+
+/* Each choice is a chunky card. The real radio stays inside for keyboard and screen readers. */
+.level-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: 0.8rem 1rem;
+    background-color: var(--color-surface);
+    border: var(--outline);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
+    cursor: pointer;
+}
+
+.level-option input {
+    margin-top: 0.2rem;
+    accent-color: var(--color-blue);
+}
+
+/* :has() styles the card when the radio inside it is picked */
+.level-option:has(input:checked) {
+    background-color: var(--color-blue-tint);
+    border-color: var(--color-blue);
+}
+
+.level-option:has(input:focus-visible) {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+}
+
+.level-hint {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--font-size-small);
+}
+
+/* No bottom nav until the first profile is saved */
+body.onboarding .bottom-nav {
+    display: none;
+}
 
 /* ================== Bottom Navigation ==================== */
 .bottom-nav {

@@ -23,6 +23,13 @@ function showView(targetId) {
     // Hide the nav during a mission so players can focus
     document.body.classList.toggle("in-mission", targetId === "mission");
 
+    // Keep the nav hidden until the first profile is saved
+    document.body.classList.toggle("onboarding", !gameModel.hasProfile());
+
+    if (targetId === "profile") {
+        gameView.renderProfileForm(LEVELS, gameModel.profile, !gameModel.hasProfile());
+    }
+
     // Starting a mission from Home or the Map always begins at line 1
     if (targetId === "mission") {
         startMission(missionState.missionId);
@@ -34,6 +41,7 @@ function showView(targetId) {
 
 // Get numbers from the Model and hand them to the View
 function refreshPages() {
+    gameView.renderGreeting(gameModel.profile && gameModel.profile.name);
     const summary = {
         streak: gameModel.getStreak(),
         words: gameModel.progress.words.length,
@@ -340,6 +348,20 @@ function handleDeckMove(step) {
     showFlashcard();
 }
 
+// ---------- Profile ----------
+
+function handleProfileSubmit(event) {
+    event.preventDefault();   // a form submit would reload the page by default
+
+    const form = event.target;
+    gameModel.saveProfile({
+        name: form.elements["profile-name"].value.trim(),
+        speak: form.elements.speak.value,   // the value of the checked radio in the "speak" group
+        read: form.elements.read.value
+    });
+    showView("home");
+}
+
 // ---------- Start ----------
 
 document.addEventListener("DOMContentLoaded", async function () {
@@ -353,6 +375,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#mic-button").addEventListener("click", handleMicClick);
     document.querySelector("#skip-speak").addEventListener("click", handleSkipSpeak);
     document.querySelector("#build-box").addEventListener("click", handleTileClick);
+    document.querySelector("#profile-form").addEventListener("submit", handleProfileSubmit);
     document.querySelector("#type-input").addEventListener("keydown", function (event) {
         if (event.key === "Enter") {
             event.preventDefault();
@@ -365,11 +388,13 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#card-prev").addEventListener("click", () => handleDeckMove(-1));
     document.querySelector("#card-next").addEventListener("click", () => handleDeckMove(1));
     gameModel.loadProgress(); // Load saved progress or start new if there isn't any
+    gameModel.loadProfile();
 
     // Load mission data
     try {
         await gameModel.loadMissions();
         refreshPages();
+        showView(gameModel.hasProfile() ? "home" : "profile");     // First visit? Show the welcome form instead of Home
     } catch (error) {
         console.error(error);
         gameView.showFeedback("Missions could not be loaded.");

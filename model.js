@@ -26,10 +26,29 @@ function normalize(text) {
         .replace(/h/g, "")                      // "kh", "ch", "th": h is optional
 }
 
+const PROFILE_KEY = "kathakal-profile";
+
+// The choices for each level. The View builds the form from these.
+const LEVELS = {
+    speak: [
+        { id: "new", label: "I'm brand new to Malayalam" },
+        { id: "understand", label: "I understand some, but I don't really speak it", hint: "Often true if you grew up hearing it" },
+        { id: "everyday", label: "I speak everyday Malayalam, but not formal or complex topics" },
+        { id: "comfortable", label: "I'm comfortable in most conversations" }
+    ],
+    read: [
+        { id: "none", label: "I can't read Malayalam script yet" },
+        { id: "some", label: "I know some letters" },
+        { id: "slow", label: "I can read slowly" },
+        { id: "fluent", label: "I read and write comfortably" }
+    ]
+};
+
 const gameModel = {
     missions: [],
     progress: null,
     challenge: null,
+    profile: null,
 
     // Load all missions from the JSON file
     loadMissions: async function () {
@@ -116,6 +135,22 @@ const gameModel = {
     resetProgress: function () {
         this.progress = this.emptyProgress();
         this.saveProgress();
+    },
+
+    // ---------- Profile (separate from progress) ----------
+
+    loadProfile: function () {
+        const saved = localStorage.getItem(PROFILE_KEY);
+        this.profile = saved ? JSON.parse(saved) : null;   // null means "hasn't onboarded yet"
+    },
+
+    saveProfile: function (profile) {
+        this.profile = profile;
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    },
+
+    hasProfile: function () {
+        return this.profile !== null;
     },
     
     // Each line's correct reply is a word or phrase the player learns

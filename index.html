@@ -35,8 +35,9 @@
                 <svg class="mascot" aria-hidden="true"><use href="#kili"/></svg>
                 <div>
                     <p class="logo" lang="ml">കഥകൾ</p>
-                    <h1 id="home-title" class="page-title">Namaskaaram, Anita!</h1>
+                    <h1 id="home-title" class="page-title">Namaskaaram, <span id="home-name">friend</span>!</h1>
                 </div>
+                <button class="icon-button profile-button" data-target="profile" aria-label="Your profile">👤</button>
             </header>
 
             <!-- Stats bar: streak, words learned, stars -->
@@ -221,6 +222,35 @@
                 <canvas id="words-chart" aria-hidden="true"></canvas>
                 <p id="chart-summary" class="visually-hidden"></p>
             </div>
+        </section>
+
+        <!-- PROFILE: the welcome form the first time, then "Your profile" after -->
+        <section id="profile" class="view" aria-labelledby="profile-title" hidden>
+            <header class="home-header">
+                <svg class="mascot" aria-hidden="true"><use href="#kili"/></svg>
+                <div>
+                    <h1 id="profile-title" class="page-title">Welcome to Kathakal!</h1>
+                    <p id="profile-intro" class="small">Tell Kili a little about you, so your missions fit.</p>
+                </div>
+            </header>
+
+            <form id="profile-form" class="profile-form">
+                <label for="profile-name" class="small-heading">What should we call you?</label>
+                <input id="profile-name" class="type-input" type="text" autocomplete="given-name" maxlength="30">
+
+                <!-- Filled by view.js from LEVELS -->
+                <fieldset class="level-group">
+                    <legend class="small-heading">How much Malayalam do you speak and understand?</legend>
+                    <div id="speak-options" class="level-options"></div>
+                </fieldset>
+
+                <fieldset class="level-group">
+                    <legend class="small-heading">How about reading and writing?</legend>
+                    <div id="read-options" class="level-options"></div>
+                </fieldset>
+
+                <button id="profile-save" class="button button-green" type="submit">Start learning</button>
+            </form>
         </section>
 
     </main>

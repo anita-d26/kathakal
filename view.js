@@ -235,6 +235,34 @@ const gameView = {
         }
     },
 
+    // Build the radio cards from LEVELS, and fill in the current answers
+    renderProfileForm: function (levels, profile, isFirstTime) {
+        document.querySelector("#profile-title").textContent = isFirstTime ? "Welcome to Kathakal!" : "Your profile";
+        document.querySelector("#profile-intro").textContent = isFirstTime
+            ? "Tell Kili a little about you, so your missions fit."
+            : "Change these any time. Your progress stays the same.";
+        document.querySelector("#profile-save").textContent = isFirstTime ? "Start learning" : "Save";
+        document.querySelector("#profile-name").value = profile ? profile.name : "";
+
+        [["speak", "#speak-options"], ["read", "#read-options"]].forEach(([group, selector]) => {
+            const area = document.querySelector(selector);
+            area.innerHTML = "";
+            levels[group].forEach((level, i) => {
+                const checked = profile && profile[group] === level.id ? "checked" : "";
+                const required = i === 0 ? "required" : "";   // one "required" makes the whole group required
+                area.innerHTML += `
+                    <label class="level-option">
+                        <input type="radio" name="${group}" value="${level.id}" ${checked} ${required}>
+                        <span>${level.label}${level.hint ? `<span class="level-hint">${level.hint}</span>` : ""}</span>
+                    </label>`;
+            });
+        });
+    },
+
+    renderGreeting: function (name) {
+        document.querySelector("#home-name").textContent = name || "friend";
+    },
+
     // Build the map. Each mission: { id, title, state, stars, icon }
     renderMap: function (missions) {
         const path = document.querySelector("#mission-path");
