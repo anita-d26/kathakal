@@ -208,6 +208,8 @@ function handleCheckClick() {
         missionState.selected = null;
     }
 
+    gameView.renderReaction(mission, gameModel.getReaction(line, isCorrect, reply));
+
     if (isCorrect) {
         gameModel.recordCorrect(reply);
         const isLastLine = missionState.lineIndex === mission.lines.length - 1;
@@ -232,6 +234,7 @@ function handleResultClick() {
 
     if (missionState.next === "retry") {
         gameView.hideResult();
+        gameView.renderLine(mission, mission.lines[missionState.lineIndex]);
         document.querySelector("#type-input").focus();
     } else if (missionState.next === "next") {
         missionState.lineIndex++;
@@ -306,6 +309,7 @@ function checkSpokenAnswer(heard) {
     const isCorrect = gameModel.checkSpoken(missionState.missionId, missionState.lineIndex, heard);
 
     if (isCorrect) {
+        gameView.renderReaction(mission, gameModel.getReaction(line, true));
         gameModel.recordCorrect(line.answer);
         const isLastLine = missionState.lineIndex === mission.lines.length - 1;
         missionState.next = isLastLine ? "finish" : "next";
@@ -324,6 +328,7 @@ function handleConfirmYes() {
     missionState.mistakes++;
     missionState.next = "retry";
     gameView.hideSpeakConfirm();
+    gameView.renderReaction(mission, gameModel.getReaction(line, false));
     gameView.showResult(false, "Not quite", "Here's the reply. Say it out loud, then try again:", "Try again");
     gameView.showReveal(line.answer);
 }

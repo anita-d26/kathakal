@@ -153,8 +153,102 @@
                 }
             ]
         },
-        { "id": 4, "title": "Catching the KSRTC bus", "goal": "Coming soon", "lines": [] },
-        { "id": 5, "title": "At the fish market", "goal": "Coming soon", "lines": [] },
+                {
+            "id": 4,
+            "title": "Kazhicho?",
+            "goal": "Tell Amma you've eaten",
+            "speaker": "Amma",
+            "avatar": "👩🏽",
+            "lines": [
+                {
+                    "prompt": { "ml": "മോളേ, കഴിച്ചോ?", "tr": "mole, kazhicho?", "en": "Sweetheart, have you eaten?" },
+                    "react": { "right": { "ml": "ആഹാ, നല്ല കുട്ടി!", "tr": "aahaa, nalla kutti!", "en": "Oh, good kid!" } },
+                    "choices": [
+                        { "ml": "കഴിച്ചു", "tr": "kazhichu", "en": "I ate", "correct": true },
+                        { "ml": "സുഖമാണ്", "tr": "sukhamaanu", "en": "I'm doing well", "correct": false,
+                          "react": { "ml": "അത് നല്ലത്. പക്ഷേ കഴിച്ചോ?", "tr": "athu nallathu. pakshe kazhicho?", "en": "That's good. But did you eat?" } },
+                        { "ml": "വെള്ളം", "tr": "vellam", "en": "Water", "correct": false,
+                          "react": { "ml": "വെള്ളം മാത്രം പോരാ!", "tr": "vellam maathram poraa!", "en": "Water alone isn't enough!" } }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "എന്ത് കഴിച്ചു?", "tr": "enthu kazhichu?", "en": "What did you eat?" },
+                    "choices": [
+                        { "ml": "ചോറും മീൻ കറിയും", "tr": "chorum meen kariyum", "en": "Rice and fish curry", "correct": true,
+                          "react": { "ml": "ആഹാ! അമ്മയുടെ മീൻ കറി പോലെ ആണോ?", "tr": "aahaa! ammayude meen kari pole aano?", "en": "Oh! Is it like Amma's fish curry?" } },
+                        { "ml": "എന്റെ പേര് മീര", "tr": "ente peru Meera", "en": "My name is Meera", "correct": false,
+                          "react": { "ml": "അയ്യോ, നിന്റെ പേര് എനിക്ക് അറിയാം!", "tr": "ayyo, ninte peru enikku ariyaam!", "en": "Oh my, I know your name!" } },
+                        { "ml": "നന്ദി", "tr": "nandi", "en": "Thank you", "correct": false }
+                    ]
+                },
+                {
+                    "type": "type",
+                    "prompt": { "ml": "ഇപ്പോഴും വിശക്കുന്നുണ്ടോ?", "tr": "ippozhum vishakkunnundo?", "en": "Are you still hungry?" },
+                    "answer": { "ml": "ഇല്ല", "tr": "illa", "en": "No" },
+                    "accept": ["illa"],
+                    "react": { "right": { "ml": "ശരി, ശരി.", "tr": "shari, shari.", "en": "Okay, okay." } }
+                },
+                {
+                    "type": "speak",
+                    "prompt": { "ml": "നാളെ വിളിക്കാം, ട്ടോ.", "tr": "naale vilikkaam, tto.", "en": "I'll call you tomorrow, okay?" },
+                    "answer": { "ml": "ശരി, അമ്മേ", "tr": "shari, amme", "en": "Okay, Amma" },
+                    "accept": ["sari amme", "ശരി"],
+                    "react": { "right": { "ml": "ഉമ്മ! ഗുഡ് നൈറ്റ്!", "tr": "umma! good night!", "en": "Kisses! Good night!" } }
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "title": "Auntie calls from Kerala",
+            "goal": "Answer Auntie's questions on the phone",
+            "speaker": "Auntie (on the phone)",
+            "avatar": "📞",
+            "lines": [
+                {
+                    "prompt": { "ml": "ഹലോ! മനസ്സിലായോ?", "tr": "halo! manassilaayo?", "en": "Hello! Do you know who this is?" },
+                    "choices": [
+                        { "ml": "മനസ്സിലായി, ആന്റീ!", "tr": "manassilaayi, aantee!", "en": "Yes, I know, Auntie!", "correct": true,
+                          "react": { "ml": "ആഹാ! എത്ര നാളായി!", "tr": "aahaa! ethra naalaayi!", "en": "Oh! It's been so long!" } },
+                        { "ml": "ചായ വേണം", "tr": "chaaya venam", "en": "I want tea", "correct": false,
+                          "react": { "ml": "ചായയോ? ഫോണിലൂടെ?", "tr": "chaayayo? phoniloode?", "en": "Tea? Over the phone?" } },
+                        { "ml": "പോട്ടെ", "tr": "potte", "en": "Bye", "correct": false,
+                          "react": { "ml": "അയ്യോ, ഇപ്പോഴേ പോകല്ലേ!", "tr": "ayyo, ippozhe pokalle!", "en": "Oh no, don't go already!" } }
+                    ]
+                },
+                {
+                    "prompt": { "ml": "എപ്പോഴാ നാട്ടിൽ വരുന്നത്?", "tr": "eppozhaa naattil varunnathu?", "en": "When are you coming home to Kerala?" },
+                    "choices": [
+                        { "ml": "അടുത്ത വർഷം", "tr": "adutha varsham", "en": "Next year", "correct": true,
+                          "react": { "ml": "അടുത്ത വർഷമോ? അത്രയും നാളോ!", "tr": "adutha varshamo? athrayum naalo!", "en": "Next year? That long!" } },
+                        { "ml": "കഴിച്ചു", "tr": "kazhichu", "en": "I ate", "correct": false,
+                          "react": { "ml": "നല്ലത്, പക്ഷേ എപ്പോഴാ വരുന്നത്?", "tr": "nallathu, pakshe eppozhaa varunnathu?", "en": "Good, but when are you coming?" } },
+                        { "ml": "വെള്ളം", "tr": "vellam", "en": "Water", "correct": false }
+                    ]
+                },
+                {
+                    "type": "build",
+                    "prompt": { "ml": "കല്യാണം എപ്പോഴാ?", "tr": "kalyaanam eppozhaa?", "en": "So when's the wedding?" },
+                    "answer": { "ml": "ഇപ്പോൾ ഇല്ല, ആന്റീ", "tr": "ippol illa, aantee", "en": "Not now, Auntie" },
+                    "tiles": [
+                        { "ml": "ഇപ്പോൾ", "tr": "ippol" },
+                        { "ml": "ഇല്ല,", "tr": "illa," },
+                        { "ml": "ആന്റീ", "tr": "aantee" }
+                    ],
+                    "extra": [
+                        { "ml": "വേണം", "tr": "venam" },
+                        { "ml": "ചായ", "tr": "chaaya" }
+                    ],
+                    "react": { "right": { "ml": "ഹ ഹ! ശരി, ശരി.", "tr": "ha ha! shari, shari.", "en": "Ha ha! Okay, okay." } }
+                },
+                {
+                    "type": "speak",
+                    "prompt": { "ml": "നന്നായി പഠിക്ക്, ട്ടോ!", "tr": "nannaayi padikku, tto!", "en": "Study well, okay!" },
+                    "answer": { "ml": "ശരി, ആന്റീ", "tr": "shari, aantee", "en": "Okay, Auntie" },
+                    "accept": ["sari aanti", "sari aunty", "ശരി"]
+                }
+            ]
+        },
+
         { "id": 6, "title": "Onam sadya", "goal": "Coming soon", "icon": "🎁", "lines": [] }
     ],
 

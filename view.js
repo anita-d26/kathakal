@@ -40,6 +40,7 @@ const gameView = {
     // Show the character's line in the comic speech bubble.
     // English stays hidden until the player asks for a hint.
     renderLine: function (mission, line) {
+        document.querySelector("#speech").classList.remove("is-reacting");
         document.querySelector("#speaker-avatar").textContent = mission.avatar || "🙂";
         document.querySelector("#panel-caption").textContent =
             mission.id === "challenge" ? "Daily challenge" : `Mission ${mission.id} · ${mission.title}`;
@@ -61,6 +62,19 @@ const gameView = {
             ${said}
             <p id="prompt-english" class="muted" hidden>${hint}</p>
         `;
+    },
+
+    // The character answers back in the speech bubble
+    renderReaction: function (mission, reaction) {
+        const words = this.readable(reaction);
+        const speech = document.querySelector("#speech");
+        speech.innerHTML = `
+            <p class="muted small">${mission.speaker}</p>
+            <p class="big-line">${words.main}</p>
+            ${words.sub ? `<p class="translit">${words.sub}</p>` : ""}
+            <p class="muted">${reaction.en}</p>
+        `;
+        speech.classList.add("is-reacting");
     },
 
     // Show the 3 reply buttons: Malayalam + transliteration only (no English)

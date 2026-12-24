@@ -53,6 +53,15 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: "Unknown mode" });
     }
 
+    // Gemini needs the conversation to start with the player, so add a starter if the character spoke first
+    const contents = messages.map(m => ({
+        role: m.role === "player" ? "user" : "model",
+        parts: [{ text: m.text }]
+    }));
+    if (contents[0].role === "model") {
+        contents.unshift({ role: "user", parts: [{ text: "(The player opens the chat.)" }] });
+    }
+
     try {
         const response = await fetch(
             `https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL}:generateContent`,
@@ -61,11 +70,8 @@ export default async function handler(req, res) {
                 headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
                 body: JSON.stringify({
                     systemInstruction: { parts: [{ text: instructions }] },
-                    contents: messages.map(m => ({
-                        role: m.role === "player" ? "user" : "model",
-                        parts: [{ text: m.text }]
-                    })),
-                    generationConfig: { responseMimeType: "application/json" }   // ask for JSON only
+                    contents,
+                    generationConfig: { responseMimeType: "application/json" }   // ask for JSON onl y
                 })
             }
         );

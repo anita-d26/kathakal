@@ -60,8 +60,15 @@ const CHAT_PARTNERS = {
     uncle: { name: "Uncle", avatar: "🧔🏽", opener: { ml: "ചായ വേണോ?", tr: "chaaya veno?", en: "Want some tea?" } }
 };
 
+// Used when a line doesn't have its own reaction
+const DEFAULT_REACTIONS = {
+    right: { ml: "ആഹാ, കൊള്ളാം!", tr: "aahaa, kollaam!", en: "Oh, nice!" },
+    wrong: { ml: "ങേ? എന്താ?", tr: "nge? enthaa?", en: "Huh? What?" }
+};
+
 const gameModel = {
     missions: [],
+    stories: [],
     progress: null,
     challenge: null,
     profile: null,
@@ -119,6 +126,31 @@ const gameModel = {
             const said = normalize(text);
             return accepted.some(answer => said === answer || said.includes(answer));
         });
+    },
+
+    // What the character says back: the reply's own reaction, then the line's, then a default
+    getReaction: function (line, isCorrect, reply) {
+        if (reply && reply.react) return reply.react;
+        const key = isCorrect ? "right" : "wrong";
+        if (line.react && line.react[key]) return line.react[key];
+        return DEFAULT_REACTIONS[key];
+    },
+
+    // Talk to our Vercel function. Gives back the AI's JSON, or throws an Error with a friendly message.
+    askAI: async function (body) {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+        // On other sites the reply is a 404 page, not JSON, so don't crash on it
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Chat only works on the Vercel site.");
+        return data;
+    },
+
+    getStory: function (id) {
+        return this.stories.find(story => story.id === id);
     },
 
     // What a new player starts with
