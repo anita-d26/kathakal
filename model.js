@@ -53,6 +53,13 @@ const LEVELS = {
 // How many correct answers before a word moves to the next display stage
 const SCRIPT_STEPS = { scriptFirst: 3, scriptOnly: 6 };
 
+// Who you can chat with. The server has matching ids (amma, auntie, chettan).
+const CHAT_PARTNERS = {
+    amma: { name: "Amma", avatar: "👩🏽", opener: { ml: "മോളേ, കഴിച്ചോ?", tr: "mole, kazhicho?", en: "Sweetheart, have you eaten?" } },
+    auntie: { name: "Auntie", avatar: "📞", opener: { ml: "ഹലോ! സുഖമാണോ?", tr: "halo! sukhamaano?", en: "Hello! Are you doing well?" } },
+    chettan: { name: "Achacheb", avatar: "🧔🏽", opener: { ml: "ചായ വേണോ?", tr: "chaaya veno?", en: "Want some tea?" } }
+};
+
 const gameModel = {
     missions: [],
     progress: null,
@@ -65,12 +72,9 @@ const gameModel = {
 
         // If the response isn't ok, throw an error
         if (!response.ok) { throw new Error("Could not load missions"); }
-
-        // Turn the response into JSON
-        const data = await response.json();
-
-        // Save the missions array into this.missions
-        this.missions = data.missions;
+        const data = await response.json();     // Turn the response into JSON
+        this.missions = data.missions;          // Save the missions array into this.missions
+        this.stories = data.stories || [];      // load stories if any
     },
 
     // Find one mission by its id ("challenge" = daily challenge)

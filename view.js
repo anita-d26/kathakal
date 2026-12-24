@@ -18,6 +18,18 @@ const gameView = {
         return { main: script, sub: latin, mode };
     },
 
+    // AI text could contain "<" or other HTML
+    safe: function (text) {
+        const box = document.createElement("div");
+        box.textContent = text || "";
+        return box.innerHTML;
+    },
+
+    // A copy of an AI word with every part made safe
+    safeWord: function (word) {
+        return { ml: this.safe(word.ml), tr: this.safe(word.tr), en: this.safe(word.en) };
+    },
+
     // For a group of words, use the most supportive mode, so no word stands out
     sharedMode: function (items) {
         const order = ["translit-first", "both", "script-only"];   // most help to least
@@ -150,8 +162,8 @@ const gameView = {
         this.showSpeakStatus("Tap the mic and say it out loud");
     },
 
-    showListening: function (isListening) {
-        const mic = document.querySelector("#mic-button");
+    setListening: function (selector, isListening) {
+        const mic = document.querySelector(selector);
         mic.classList.toggle("is-listening", isListening);
         mic.setAttribute("aria-label", isListening ? "Listening" : "Start speaking");
     },
@@ -324,6 +336,96 @@ const gameView = {
 
     renderGreeting: function (name) {
         document.querySelector("#home-name").textContent = name || "friend";
+    },
+
+        // ---------- Chat ----------
+    renderChatStart: function (partner) {
+        document.querySelector("#chat-title").textContent = partner.name;
+        document.querySelector("#chat-avatar").textContent = partner.avatar;
+        document.querySelector("#chat-log").innerHTML = "";
+        document.querySelector("#chat-input").value = "";
+        this.showChatStatus("");
+    },
+
+    // message: { role: "player", text } or { role: "character", reply: { ml, tr, en } }
+    renderChatMessage: function (message) {
+        const li = document.createElement("li");
+        li.className = `chat-bubble from-${message.role}`;
+
+        if (message.role === "player") {
+            li.textContent = message.text;   // textContent is always safe
+        } else {
+            const words = this.readable(this.safeWord(message.reply));
+            li.innerHTML = `
+                <span class="chat-main">${words.main}</span>
+                ${words.sub ? `<span class="small">${words.sub}</span>` : ""}
+                <details><summary class="small muted">English</summary><span class="small">${this.safe(message.reply.en)}</span></details>`;
+        }
+        this.addToChat(li);
+    },
+
+    renderCorrection: function (correction) {
+        const better = this.safeWord(correction.better);
+        const li = document.createElement("li");
+        li.className = "chat-correction";
+        li.innerHTML = `💡 Better: <span lang="ml">${better.ml}</span> <span class="muted">(${better.tr})</span>
+                        <br><span class="small">${this.safe(correction.note)}</span>`;
+        this.addToChat(li);
+    },
+
+    addToChat: function (li) {
+        document.querySelector("#chat-log").appendChild(li);
+        li.scrollIntoView({ behavior: "smooth", block: "end" });   // keep the newest message in view
+    },
+
+    showChatStatus: function (message) {
+        document.querySelector("#chat-status").textContent = message;
+    },
+
+    fillChatInput: function (text) {
+        const input = document.querySelector("#chat-input");
+        input.value = text;
+        input.focus();
+    },
+
+    // ---------- Story ----------
+    renderStory: function (story) {
+        document.querySelector("#story-title").textContent = story.title;
+        document.querySelector("#story-text").textContent = story.text;
+        document.querySelector("#story-words").innerHTML = story.words.map(word => {
+            const w = this.readable(word);
+            return `<li>${w.main} ${w.sub ? `(${w.sub})` : ""}: ${word.en}</li>`;
+        }).join("");
+        document.querySelector("#story-input").value = "";
+        document.querySelector("#story-result").hidden = true;
+        this.showStoryStatus("");
+    },
+
+    addStoryText: function (text) {
+        const box = document.querySelector("#story-input");
+        box.value = (box.value + " " + text).trim();   // each spoken sentence adds on
+    },
+
+    showStoryStatus: function (message) {
+        document.querySelector("#story-status").textContent = message;
+    },
+
+    renderStoryResult: function (result) {
+        const stars = Math.max(0, Math.min(3, Number(result.stars) || 0));   // keep it 0 to 3
+        const area = document.querySelector("#story-result");
+        area.innerHTML = `
+            <p class="result-title">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</p>
+            <ol class="story-check">
+                ${(result.sentences || []).map(s => `
+                    <li>
+                        <span>${s.ok ? "✓" : "✗"} ${this.safe(s.en)}</span>
+                        ${!s.ok && s.better ? `<br><span lang="ml">${this.safe(s.better.ml)}</span>
+                            <span class="small muted">${this.safe(s.better.tr)}</span>` : ""}
+                    </li>`).join("")}
+            </ol>
+            <p class="small">${this.safe(result.tip)}</p>`;
+        area.hidden = false;
+        area.scrollIntoView({ behavior: "smooth" });
     },
 
     // Build the map. Each mission: { id, title, state, stars, icon }

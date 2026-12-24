@@ -121,7 +121,7 @@
                     "choices": [
                         { "ml": "ചായ", "tr": "chaaya", "en": "Tea", "correct": false },
                         { "ml": "ഇല്ല, ചേച്ചി ഉണ്ട്", "tr": "illa, chechi undu", "en": "No, I have an older sister", "correct": false },
-                        { "ml": "ഇതാ, നന്ദി!", "tr": "ithaa", "en": "Here you go!", "correct": true }
+                        { "ml": "ഇതാ, നന്ദി!", "tr": "ithaa", "en": "Here you go, thanks!", "correct": true }
                     ]
                 },
                 {
@@ -156,5 +156,28 @@
         { "id": 4, "title": "Catching the KSRTC bus", "goal": "Coming soon", "lines": [] },
         { "id": 5, "title": "At the fish market", "goal": "Coming soon", "lines": [] },
         { "id": 6, "title": "Onam sadya", "goal": "Coming soon", "icon": "🎁", "lines": [] }
+    ],
+
+    "stories": [
+        {
+            "id": "chai",
+            "title": "Chai with Chettan",
+            "text": "I went to the tea shop. Chettan gave me tea. The tea was very good.",
+            "words": [
+                { "ml": "ചായക്കട", "tr": "chaayakkada", "en": "tea shop" },
+                { "ml": "തന്നു", "tr": "thannu", "en": "gave (to me)" },
+                { "ml": "നല്ലത്", "tr": "nallathu", "en": "good" }
+            ]
+        },
+        {
+            "id": "amma",
+            "title": "Calling Amma",
+            "text": "Amma called me. She asked if I ate. I said I ate rice and fish curry.",
+            "words": [
+                { "ml": "വിളിച്ചു", "tr": "vilichu", "en": "called" },
+                { "ml": "ചോദിച്ചു", "tr": "chodichu", "en": "asked" },
+                { "ml": "ചോറും മീൻ കറിയും", "tr": "chorum meen kariyum", "en": "rice and fish curry" }
+            ]
+        }
     ]
 }

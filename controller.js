@@ -21,18 +21,17 @@ function showView(targetId) {
     }
 
     // Hide the nav during a mission so players can focus
-    document.body.classList.toggle("in-mission", targetId === "mission");
+    document.body.classList.toggle("in-mission", targetId === "mission", "chat", "story").includes(targetId);
 
     // Keep the nav hidden until the first profile is saved
     document.body.classList.toggle("onboarding", !gameModel.hasProfile());
 
-    if (targetId === "profile") {
-        gameView.renderProfileForm(LEVELS, gameModel.profile, !gameModel.hasProfile());
-    }
-
-    // Starting a mission from Home or the Map always begins at line 1
     if (targetId === "mission") {
         startMission(missionState.missionId);
+    } else if (targetId === "chat") {
+        startChat(chatState.partner);
+    } else if (targetId === "story") {
+        startStory(storyState.storyId);
     } else {
         refreshPages();
     }
@@ -76,6 +75,8 @@ function handleNavClick(event) {
         const id = button.dataset.missionId;
         missionState.missionId = id === "challenge" ? "challenge" : Number(id);
     }
+    if (button.dataset.chatWith) chatState.partner = button.dataset.chatWith;
+    if (button.dataset.storyId) storyState.storyId = button.dataset.storyId;
     showView(button.dataset.target);
 }
 
@@ -261,41 +262,35 @@ function handleHintClick() {
 // webkitSpeechRecognition / SpeechRecognition
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-function handleMicClick() {
+const SPEECH_ERRORS = {
+    "not-allowed": "Microphone is blocked. Allow it in the address bar, or type instead.",
+    "no-speech": "I didn't hear anything. Tap the mic and try again.",
+    "network": "Speech needs the internet. Check your connection.",
+    "language-not-supported": "This browser can't recognize Malayalam yet. Try Chrome, or type instead."
+};
+
+// Listen once in Malayalam. onHeard gets the guesses, onStatus gets messages to show.
+function listen(micSelector, onHeard, onStatus) {
     if (!SpeechRecognition) {
-        gameView.showSpeakStatus("This browser can't listen. Try Chrome, or tap \"Can't speak right now.\"");
+        onStatus("This browser can't listen. Try Chrome, or type instead.");
         return;
     }
-
     const recognizer = new SpeechRecognition();
-    recognizer.lang = "ml-IN";         // listen for Malayalam
-    recognizer.maxAlternatives = 3;    // its top 3 guesses
+    recognizer.lang = "ml-IN";
+    recognizer.maxAlternatives = 3;
 
-    recognizer.onstart = () => {
-        gameView.showListening(true);
-        gameView.showSpeakStatus("Listening...");
-    };
-
+    recognizer.onstart = () => { gameView.setListening(micSelector, true); onStatus("Listening..."); };
     recognizer.onresult = (event) => {
-        // Turn the guesses into a plain list of text
-        const heard = Array.from(event.results[0]).map(guess => guess.transcript);
-        gameView.showSpeakStatus("");
-        checkSpokenAnswer(heard);
+        onStatus("");
+        onHeard(Array.from(event.results[0]).map(guess => guess.transcript));
     };
-
-    recognizer.onerror = (event) => {
-        const messages = {
-            "not-allowed": "Microphone is blocked. Allow it in the address bar, or skip.",
-            "no-speech": "I didn't hear anything. Tap the mic and try again.",
-            "network": "Speech needs the internet. Check your connection, or skip.",
-            "language-not-supported": "This browser can't recognize Malayalam yet. Try Chrome, or skip."
-        };
-        gameView.showSpeakStatus(messages[event.error] || "Something went wrong. Try again or skip.");
-    };
-
-    recognizer.onend = () => gameView.showListening(false);
-
+    recognizer.onerror = (event) => onStatus(SPEECH_ERRORS[event.error] || "Something went wrong. Try again.");
+    recognizer.onend = () => gameView.setListening(micSelector, false);
     recognizer.start();
+}
+
+function handleMicClick() {
+    listen("#mic-button", checkSpokenAnswer, message => gameView.showSpeakStatus(message));
 }
 
 function checkSpokenAnswer(heard) {
@@ -340,6 +335,89 @@ function handleSkipSpeak() {
     missionState.next = isLastLine ? "finish" : "next";
     gameView.showResult(true, "Skipped for now", "Here's the reply for next time:", isLastLine ? "Finish" : "Continue");
     gameView.showReveal(line.answer);
+}
+
+// ---------- Chat ----------
+
+const chatState = { partner: "amma", messages: [], busy: false };
+
+function startChat(partnerId) {
+    const partner = CHAT_PARTNERS[partnerId];
+    chatState.messages = [{ role: "character", text: partner.opener.ml }];
+    gameView.renderChatStart(partner);
+    gameView.renderChatMessage({ role: "character", reply: partner.opener });
+}
+
+async function handleChatSubmit(event) {
+    event.preventDefault();
+    const input = document.querySelector("#chat-input");
+    const text = input.value.trim();
+    if (text === "" || chatState.busy) return;   // busy: wait for the last answer first
+
+    chatState.busy = true;
+    input.value = "";
+    gameView.renderChatMessage({ role: "player", text });
+    chatState.messages.push({ role: "player", text });
+    gameView.showChatStatus(`${CHAT_PARTNERS[chatState.partner].name} is typing...`);
+
+    try {
+        const data = await gameModel.askAI({
+            mode: "chat",
+            character: chatState.partner,
+            level: gameModel.profile ? gameModel.profile.speak : "new",
+            messages: chatState.messages.slice(-19)   // the server takes up to 20
+        });
+        if (data.correction) gameView.renderCorrection(data.correction);
+        gameView.renderChatMessage({ role: "character", reply: data.reply });
+        chatState.messages.push({ role: "character", text: data.reply.ml });
+        gameView.showChatStatus("");
+    } catch (error) {
+        chatState.messages.pop();   // the AI never answered, so take it back out
+        input.value = text;         // and put it back in the box to resend
+        gameView.showChatStatus(error.message);
+    }
+    chatState.busy = false;
+}
+
+function handleChatMic() {
+    listen("#chat-mic", heard => gameView.fillChatInput(heard[0]), message => gameView.showChatStatus(message));
+}
+
+// ---------- Story ----------
+
+const storyState = { storyId: "chai", busy: false };
+
+function startStory(id) {
+    gameView.renderStory(gameModel.getStory(id));
+}
+
+async function handleStorySubmit(event) {
+    event.preventDefault();
+    const text = document.querySelector("#story-input").value.trim();
+    if (text === "") {
+        gameView.showStoryStatus("Tell the story first, by speaking or typing.");
+        return;
+    }
+    if (storyState.busy) return;
+
+    storyState.busy = true;
+    gameView.showStoryStatus("Checking your story...");
+    try {
+        const result = await gameModel.askAI({
+            mode: "story",
+            story: gameModel.getStory(storyState.storyId).text,
+            messages: [{ role: "player", text }]
+        });
+        gameView.showStoryStatus("");
+        gameView.renderStoryResult(result);
+    } catch (error) {
+        gameView.showStoryStatus(error.message);
+    }
+    storyState.busy = false;
+}
+
+function handleStoryMic() {
+    listen("#story-mic", heard => gameView.addStoryText(heard[0]), message => gameView.showStoryStatus(message));
 }
 
 // ---------- Practice: flashcards ----------
@@ -397,6 +475,10 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#confirm-no").addEventListener("click", handleConfirmNo);
     document.querySelector("#build-box").addEventListener("click", handleTileClick);
     document.querySelector("#profile-form").addEventListener("submit", handleProfileSubmit);
+    document.querySelector("#chat-form").addEventListener("submit", handleChatSubmit);
+    document.querySelector("#chat-mic").addEventListener("click", handleChatMic);
+    document.querySelector("#story-form").addEventListener("submit", handleStorySubmit);
+    document.querySelector("#story-mic").addEventListener("click", handleStoryMic);
     document.querySelector("#type-input").addEventListener("keydown", function (event) {
         if (event.key === "Enter") {
             event.preventDefault();

@@ -208,11 +208,72 @@
                 </div>
             </div>
 
-            <article class="card card-dashed">
-                <p class="eyebrow">Coming next</p>
-                <h2 class="card-title">Practice chat with Kili</h2>
-                <p class="small">Have a short conversation in each mission's scene, with hints when you get stuck.</p>
+            <article class="card">
+                <h2 class="card-title">Talk with...</h2>
+                <p class="small">A real conversation. Type or speak, and get gentle corrections.</p>
+                <div class="partner-row">
+                    <button class="button button-white" data-target="chat" data-chat-with="amma">👩🏽 Amma</button>
+                    <button class="button button-white" data-target="chat" data-chat-with="auntie">📞 Auntie</button>
+                    <button class="button button-white" data-target="chat" data-chat-with="chettan">🧔🏽 Chettan</button>
+                </div>
             </article>
+
+            <article class="card card-yellow">
+                <h2 class="card-title">Tell a story</h2>
+                <p class="small">Read it in English, then tell it all in Malayalam.</p>
+                <div class="partner-row">
+                    <button class="button button-white" data-target="story" data-story-id="chai">☕ Chai with Chettan</button>
+                    <button class="button button-white" data-target="story" data-story-id="amma">📞 Calling Amma</button>
+                </div>
+            </article>
+            <p class="small muted">Chats and stories are checked by AI. Don't share private information.</p>
+        </section>
+
+        <!-- ================== Chat ================== -->
+        <section id="chat" class="view" aria-labelledby="chat-title" hidden>
+            <header class="chat-header">
+                <button class="icon-button" data-target="practice" aria-label="Back to practice">←</button>
+                <span id="chat-avatar" class="chat-avatar" aria-hidden="true"></span>
+                <h1 id="chat-title" class="page-title"></h1>
+            </header>
+
+            <ol id="chat-log" class="chat-log" aria-live="polite"></ol>
+            <p id="chat-status" class="small muted" aria-live="polite"></p>
+
+            <form id="chat-form" class="chat-form">
+                <input id="chat-input" class="type-input" autocomplete="off"
+                       aria-label="Your reply" placeholder="Malayalam or English letters">
+                <button type="button" id="chat-mic" class="icon-button" aria-label="Start speaking">🎤</button>
+                <button type="submit" class="button button-green">Send</button>
+            </form>
+        </section>
+
+        <!-- ================== Story ================== -->
+        <section id="story" class="view" aria-labelledby="story-title" hidden>
+            <header class="chat-header">
+                <button class="icon-button" data-target="practice" aria-label="Back to practice">←</button>
+                <h1 id="story-title" class="page-title"></h1>
+            </header>
+
+            <article class="card card-yellow">
+                <p class="eyebrow">Tell this in Malayalam</p>
+                <p id="story-text" class="story-text"></p>
+                <details>
+                    <summary class="small">Word help</summary>
+                    <ul id="story-words" class="small"></ul>
+                </details>
+            </article>
+
+            <form id="story-form" class="story-form">
+                <textarea id="story-input" class="type-input" rows="4" aria-label="Your story in Malayalam"
+                          placeholder="Tap Speak for each sentence, or type"></textarea>
+                <div class="mission-actions">
+                    <button type="button" id="story-mic" class="button button-white">🎤 Speak</button>
+                    <button type="submit" class="button button-green grow">Check my story</button>
+                </div>
+            </form>
+            <p id="story-status" class="small muted" aria-live="polite"></p>
+            <div id="story-result" class="card" hidden></div>
         </section>
 
         <!-- ================== Progress ================== -->
