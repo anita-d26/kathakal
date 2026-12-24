@@ -201,6 +201,7 @@ function handleCheckClick() {
     }
 
     if (isCorrect) {
+        gameModel.recordCorrect(reply);
         const isLastLine = missionState.lineIndex === mission.lines.length - 1;
         missionState.next = isLastLine ? "finish" : "next";
         gameView.showResult(true, "നന്നായി! Well done!", `"${reply.tr}" means "${reply.en}"`,
@@ -303,6 +304,7 @@ function checkSpokenAnswer(heard) {
     const isCorrect = gameModel.checkSpoken(missionState.missionId, missionState.lineIndex, heard);
 
     if (isCorrect) {
+        gameModel.recordCorrect(line.answer);
         const isLastLine = missionState.lineIndex === mission.lines.length - 1;
         missionState.next = isLastLine ? "finish" : "next";
         gameView.showResult(true, "നന്നായി! Well done!", `"${line.answer.tr}" means "${line.answer.en}"`,
@@ -357,7 +359,8 @@ function handleProfileSubmit(event) {
     gameModel.saveProfile({
         name: form.elements["profile-name"].value.trim(),
         speak: form.elements.speak.value,   // the value of the checked radio in the "speak" group
-        read: form.elements.read.value
+        read: form.elements.read.value,
+        goals: Array.from(form.querySelectorAll('input[name="goals"]:checked')).map(box => box.value)
     });
     showView("home");
 }
@@ -389,6 +392,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#card-next").addEventListener("click", () => handleDeckMove(1));
     gameModel.loadProgress(); // Load saved progress or start new if there isn't any
     gameModel.loadProfile();
+    gameView.modeFor = item => gameModel.getWordMode(item);
 
     // Load mission data
     try {

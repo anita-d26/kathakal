@@ -41,8 +41,17 @@ const LEVELS = {
         { id: "some", label: "I know some letters" },
         { id: "slow", label: "I can read slowly" },
         { id: "fluent", label: "I read and write comfortably" }
+    ],
+    goals: [
+        { id: "family", label: "🗣️ Talking with family and friends" },
+        { id: "read", label: "📖 Reading and writing (signs, messages, letters)" },
+        { id: "culture", label: "🌴 Feeling more connected to Kerala and the culture" },
+        { id: "travel", label: "✈️ Getting around on a trip" }
     ]
 };
+
+// How many correct answers before a word moves to the next display stage
+const SCRIPT_STEPS = { scriptFirst: 3, scriptOnly: 6 };
 
 const gameModel = {
     missions: [],
@@ -118,7 +127,8 @@ const gameModel = {
             streak: 0,
             lastPlayed: null,     // date of the last finished mission/challenge
             challengesDone: 0,
-            lastChallenge: null
+            lastChallenge: null,
+            known: {},            // correct answers per word, for example { "നമസ്കാരം!": 4 }
         };
     },
 
@@ -151,6 +161,32 @@ const gameModel = {
 
     hasProfile: function () {
         return this.profile !== null;
+    },
+
+    // Count a correct answer for this word
+    recordCorrect: function (item) {
+        if (!item || !item.ml) return;
+        this.progress.known[item.ml] = (this.progress.known[item.ml] || 0) + 1;
+        this.saveProgress();
+    },
+
+    // "translit-first", "both" or "script-only" for one word
+    getWordMode: function (item) {
+        const level = this.profile ? this.profile.read : "some";
+        const wantsReading = this.profile && this.profile.goals ? this.profile.goals.includes("read") : false;
+        const count = this.progress.known[item.ml] || 0;
+
+        if (level === "fluent") return "script-only";
+
+        if (level === "none") {
+            if (!wantsReading) return "translit-first";   // speaking is the goal, so don't push script
+            if (count >= SCRIPT_STEPS.scriptOnly) return "script-only";
+            if (count >= SCRIPT_STEPS.scriptFirst) return "both";
+            return "translit-first";
+        }
+
+        // "some" or "slow" readers: drop the transliteration once they know the word well
+        return count >= SCRIPT_STEPS.scriptOnly ? "script-only" : "both";
     },
     
     // Each line's correct reply is a word or phrase the player learns

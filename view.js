@@ -3,7 +3,27 @@
 // ============================================
 
 const gameView = {
-    chart: null,   // Chart.js chart
+    chart: null,            // Chart.js chart
+    modeFor: () => "both",  // How to show a word. The Controller replaces this with the Model's rule.
+
+    // Put Malayalam script and transliteration in the order this player needs.
+    // Returns { main, sub, mode }. sub is "" when it shouldn't show.
+    readable: function (item, forcedMode) {
+        const mode = forcedMode || this.modeFor(item);
+        const script = `<span lang="ml">${item.ml}</span>`;
+        const latin = `<span>${item.tr}</span>`;
+
+        if (mode === "translit-first") return { main: latin, sub: script, mode };
+        if (mode === "script-only") return { main: script, sub: "", mode };
+        return { main: script, sub: latin, mode };
+    },
+
+    // For a group of words, use the most supportive mode, so no word stands out
+    sharedMode: function (items) {
+        const order = ["translit-first", "both", "script-only"];   // most help to least
+        const levels = items.map(item => order.indexOf(this.modeFor(item)));
+        return order[Math.min(...levels)];
+    },
 
     // Show the character's line in the comic speech bubble.
     // English stays hidden until the player asks for a hint.
@@ -12,14 +32,18 @@ const gameView = {
         document.querySelector("#panel-caption").textContent =
             mission.id === "challenge" ? "Daily challenge" : `Mission ${mission.id} · ${mission.title}`;
 
-        const hint = line.prompt.en + (line.answer ? ` · Your reply starts with "${line.answer.tr.slice(0, 3)}..."` : "");
+        const words = line.ask ? null : this.readable(line.prompt);
+
+        // When the transliteration is hidden, it moves into the hint
+        const hintTranslit = words && words.mode === "script-only" ? `${line.prompt.tr} · ` : "";
+        const hint = hintTranslit + line.prompt.en +
+            (line.answer ? ` · Your reply starts with "${line.answer.tr.slice(0, 3)}..."` : "");
 
         // Challenge lines ask a question in English instead of a Malayalam line
         const said = line.ask
             ? `<p class="big-line">${line.ask}</p>`
-            : `<p class="big-line" lang="ml">${line.prompt.ml}</p>
-               <p class="translit">${line.prompt.tr}</p>`;
-
+            : `<p class="big-line">${words.main}</p>
+               ${words.sub ? `<p class="translit">${words.sub}</p>` : ""}`;
         document.querySelector("#speech").innerHTML = `
             <p class="muted small">${mission.speaker}</p>
             ${said}
@@ -31,8 +55,10 @@ const gameView = {
     renderChoices: function (choices) {
         const list = document.querySelector("#choices");
         list.innerHTML = "";
+        const mode = this.sharedMode(choices);
 
-        choices.forEach(function (choice, index) {
+        choices.forEach((choice, index) => {
+            const words = this.readable(choice);
             const li = document.createElement("li");
             const button = document.createElement("button");
             button.className = "choice";
@@ -40,8 +66,8 @@ const gameView = {
             button.innerHTML = `
                 <span class="choice-letter" aria-hidden="true">${"ABC"[index]}</span>
                 <span class="choice-text">
-                    <span lang="ml">${choice.ml}</span>
-                    <span class="muted small">${choice.tr}</span>
+                    <span>${words.main}</span>
+                    ${words.sub ? `<span class="muted small">${words.sub}</span>` : ""}
                 </span>
             `;
             li.appendChild(button);
@@ -85,24 +111,27 @@ const gameView = {
         row.className = "built-row";
         row.innerHTML = "";
         bankArea.innerHTML = "";
+        const mode = this.sharedMode(choices);
 
         // Tapped tiles, in order
-        built.forEach(function (bankIndex, position) {
+        built.forEach((bankIndex, position) => {
             const tile = bank[bankIndex];
+            const words = this.readable(tile);
             row.innerHTML += `
                 <button class="tile" data-built="${position}" aria-label="Remove ${tile.tr}">
-                    <span class="tile-ml" lang="ml">${tile.ml}</span>
-                    <span class="tile-tr">${tile.tr}</span>
+                    <span class="tile-ml">${words.main}</span>
+                    ${words.sub ? `<span class="tile-tr">${words.sub}</span>` : ""}
                 </button>`;
         });
 
         // The bank: used tiles stay as gray gaps
-        bank.forEach(function (tile, index) {
+        bank.forEach((tile, index) => {
             const used = built.includes(index);
+            const words = this.readable(tile);
             bankArea.innerHTML += `
                 <button class="tile ${used ? "is-used" : ""}" data-bank="${index}" ${used ? "disabled" : ""}>
-                    <span class="tile-ml" lang="ml">${tile.ml}</span>
-                    <span class="tile-tr">${tile.tr}</span>
+                    <span class="tile-ml">${words.main}</span>
+                    ${words.sub ? `<span class="tile-tr">${words.sub}</span>` : ""}
                 </button>`;
         });
     },
@@ -256,6 +285,18 @@ const gameView = {
                         <span>${level.label}${level.hint ? `<span class="level-hint">${level.hint}</span>` : ""}</span>
                     </label>`;
             });
+        });
+
+        // Goals: checkboxes, because people can pick more than one
+        const goalArea = document.querySelector("#goal-options");
+        goalArea.innerHTML = "";
+        levels.goals.forEach(goal => {
+            const checked = profile && profile.goals && profile.goals.includes(goal.id) ? "checked" : "";
+            goalArea.innerHTML += `
+                <label class="level-option">
+                    <input type="checkbox" name="goals" value="${goal.id}" ${checked}>
+                    <span>${goal.label}</span>
+                </label>`;
         });
     },
 
