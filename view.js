@@ -107,6 +107,7 @@ const gameView = {
         document.querySelector("#type-box").hidden = mode !== "type";
         document.querySelector("#build-box").hidden = mode !== "build";
         document.querySelector("#speak-box").hidden = mode !== "speak";
+        document.querySelector("#check-button").hidden = mode === "speak";
 
         const headings = { choose: "Choose your reply", type: "Type your reply", build: "Build your reply" };
         document.querySelector("#reply-heading").textContent = headings[mode];
@@ -172,7 +173,7 @@ const gameView = {
 
     renderSpeakBox: function (answer) {
         document.querySelector("#speak-goal").textContent = `"${answer.en}"`;
-        this.showListening(false);
+        this.setListening("#mic-button", false);
         this.showSpeakStatus("Tap the mic and say it out loud");
     },
 
