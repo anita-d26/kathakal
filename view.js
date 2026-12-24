@@ -111,7 +111,7 @@ const gameView = {
         row.className = "built-row";
         row.innerHTML = "";
         bankArea.innerHTML = "";
-        const mode = this.sharedMode(choices);
+        const mode = this.sharedMode(bank);
 
         // Tapped tiles, in order
         built.forEach((bankIndex, position) => {
@@ -160,6 +160,27 @@ const gameView = {
         document.querySelector("#speak-status").textContent = message;
     },
 
+    // Ask before counting a mismatch as wrong
+    showSpeakConfirm: function (heardText) {
+        document.querySelector("#heard-text").textContent = `"${heardText}"`;
+        document.querySelector("#speak-confirm").hidden = false;
+        document.querySelector("#mic-button").hidden = true;
+    },
+
+    hideSpeakConfirm: function () {
+        document.querySelector("#speak-confirm").hidden = true;
+        document.querySelector("#mic-button").hidden = false;
+    },
+
+    // Show script, transliteration and English together, after they've tried
+    showReveal: function (answer) {
+        const reveal = document.querySelector("#result-reveal");
+        reveal.innerHTML = `
+            <span class="reveal-ml" lang="ml">${answer.ml}</span>
+            <span>${answer.tr} · "${answer.en}"</span>`;
+        reveal.hidden = false;
+    },
+
     // Highlight the reply the user picked
     showSelected: function (index) {
         document.querySelectorAll(".choice").forEach(function (button) {
@@ -205,6 +226,7 @@ const gameView = {
 
     // Slide up the green or red result sheet after Check
     showResult: function (isCorrect, title, message, buttonLabel) {
+        document.querySelector("#result-reveal").hidden = true;   // only speak lines turn this on        
         const sheet = document.querySelector("#result-sheet");
         sheet.classList.toggle("is-correct", isCorrect);
         sheet.classList.toggle("is-wrong", !isCorrect);

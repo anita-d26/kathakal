@@ -134,6 +134,17 @@
                 <p class="type-goal">Say: <strong id="speak-goal"></strong></p>
                 <button id="mic-button" class="mic-button" aria-label="Start speaking">🎤</button>
                 <p id="speak-status" class="small muted" aria-live="polite">Tap the mic and say it out loud</p>
+
+                <!-- Shows when the answer didn't match, so a mishearing doesn't count as a mistake -->
+                <div id="speak-confirm" class="speak-confirm" hidden>
+                    <p class="small-heading">Is this what you said?</p>
+                    <p id="heard-text" class="big-line" lang="ml"></p>
+                    <div class="confirm-actions">
+                        <button id="confirm-yes" class="button button-white">Yes, that's it</button>
+                        <button id="confirm-no" class="button button-white">No, try again</button>
+                    </div>
+                </div>
+
                 <button id="skip-speak" class="link-button">Can't speak right now</button>
             </div>
 
@@ -151,6 +162,7 @@
                     <div class="result-text">
                         <p id="result-title" class="result-title"></p>
                         <p id="result-message"></p>
+                        <p id="result-reveal" class="result-reveal" hidden></p>
                     </div>
                 </div>
                 <button id="result-button" class="button grow">Continue</button>

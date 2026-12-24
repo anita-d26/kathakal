@@ -121,7 +121,7 @@
                     "choices": [
                         { "ml": "ചായ", "tr": "chaaya", "en": "Tea", "correct": false },
                         { "ml": "ഇല്ല, ചേച്ചി ഉണ്ട്", "tr": "illa, chechi undu", "en": "No, I have an older sister", "correct": false },
-                        { "ml": "ഇതാ, നന്ദി!", "tr": "ithaa, nandi!", "en": "Here you go, thanks!", "correct": true }
+                        { "ml": "ഇതാ, നന്ദി!", "tr": "ithaa", "en": "Here you go!", "correct": true }
                     ]
                 },
                 {

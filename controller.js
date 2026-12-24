@@ -279,7 +279,7 @@ function handleMicClick() {
     recognizer.onresult = (event) => {
         // Turn the guesses into a plain list of text
         const heard = Array.from(event.results[0]).map(guess => guess.transcript);
-        gameView.showSpeakStatus(`I heard: "${heard[0]}"`);
+        gameView.showSpeakStatus("");
         checkSpokenAnswer(heard);
     };
 
@@ -307,23 +307,39 @@ function checkSpokenAnswer(heard) {
         gameModel.recordCorrect(line.answer);
         const isLastLine = missionState.lineIndex === mission.lines.length - 1;
         missionState.next = isLastLine ? "finish" : "next";
-        gameView.showResult(true, "നന്നായി! Well done!", `"${line.answer.tr}" means "${line.answer.en}"`,
-            isLastLine ? "Finish" : "Continue");
+        gameView.showResult(true, "നന്നായി! Well done!", "Here's how it's written:", isLastLine ? "Finish" : "Continue");
+        gameView.showReveal(line.answer);
     } else {
-        missionState.mistakes++;
-        missionState.next = "retry";
-        gameView.showResult(false, "Not quite", `Try saying "${line.answer.tr}" again.`, "Try again");
+        // Don't count it yet. The browser might have misheard.
+        gameView.showSpeakConfirm(heard[0]);
     }
 }
 
-// Skip without a penalty, and show the answer so they still learn it
+// "Yes, that's it": now it counts as a mistake
+function handleConfirmYes() {
+    const mission = gameModel.getMission(missionState.missionId);
+    const line = mission.lines[missionState.lineIndex];
+    missionState.mistakes++;
+    missionState.next = "retry";
+    gameView.hideSpeakConfirm();
+    gameView.showResult(false, "Not quite", "Here's the reply. Say it out loud, then try again:", "Try again");
+    gameView.showReveal(line.answer);
+}
+
+// "No, try again": the browser misheard, so there's no penalty
+function handleConfirmNo() {
+    gameView.hideSpeakConfirm();
+    gameView.showSpeakStatus("No problem. Tap the mic and try again.");
+}
+
+// Skip without a penalty, and reveal the reply so they still learn it
 function handleSkipSpeak() {
     const mission = gameModel.getMission(missionState.missionId);
     const line = mission.lines[missionState.lineIndex];
     const isLastLine = missionState.lineIndex === mission.lines.length - 1;
     missionState.next = isLastLine ? "finish" : "next";
-    gameView.showResult(true, "Skipped for now", `You'd say "${line.answer.tr}" (${line.answer.ml})`,
-        isLastLine ? "Finish" : "Continue");
+    gameView.showResult(true, "Skipped for now", "Here's the reply for next time:", isLastLine ? "Finish" : "Continue");
+    gameView.showReveal(line.answer);
 }
 
 // ---------- Practice: flashcards ----------
@@ -377,6 +393,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     document.querySelector("#result-button").addEventListener("click", handleResultClick);
     document.querySelector("#mic-button").addEventListener("click", handleMicClick);
     document.querySelector("#skip-speak").addEventListener("click", handleSkipSpeak);
+    document.querySelector("#confirm-yes").addEventListener("click", handleConfirmYes);
+    document.querySelector("#confirm-no").addEventListener("click", handleConfirmNo);
     document.querySelector("#build-box").addEventListener("click", handleTileClick);
     document.querySelector("#profile-form").addEventListener("submit", handleProfileSubmit);
     document.querySelector("#type-input").addEventListener("keydown", function (event) {
